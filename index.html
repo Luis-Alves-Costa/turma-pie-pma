@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avaliação · O seu TED Talk de Probabilidade</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3eee6;--ink:#14286e;--mut:#5b6aa3;--ln:#d5cdbd;--card:#fffdf7;--paper:#f8f2e4;--c1:#f2b84b;--c2:#ef6f50;--c3:#2aa7b4;--ok:#1f8a5b;--ko:#d64545;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0e1f;--ink:#e9edff;--mut:#9aa6d6;--ln:#2b3158;--card:#141a3a;--ok:#4cc38a;--ko:#ff7b7b;color-scheme:dark}}
+*{box-sizing:border-box}html{padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:16px 14px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.k{font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--c2)}
+h1{font:400 clamp(2.1rem,6vw,3.6rem)/1 'Instrument Serif',Georgia,serif;margin:.15em 0 .35em}
+h2{font:400 clamp(1.6rem,4vw,2.2rem)/1.1 'Instrument Serif',Georgia,serif;margin:1.2em 0 .3em}
+h3{font-size:1.05rem;margin:.2em 0}
+p.l{color:var(--mut);margin:.2em 0 .8em;max-width:66ch}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.n{font-size:13px;color:var(--mut)}
+button,.btn{font:600 14px 'Bricolage Grotesque',system-ui,sans-serif;color:inherit;background:transparent;border:1.5px solid var(--ln);border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-block;text-decoration:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.on{background:var(--c2)!important;border-color:var(--c2)!important;color:#fff!important}
+.pp{background:var(--c1)!important;border-color:var(--c1)!important;color:#14286e!important;font-weight:800}
+.lgb{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px}.lgb svg{width:30px;height:20px;border-radius:3px}
+w{transition:color .15s,background .15s;border-radius:5px}w.d{opacity:.55}w.c{background:var(--c1);color:#14286e;opacity:1;padding:0 2px;margin:0 -2px}
+.spk{padding:4px 11px;font-size:15px}.spk.on{background:var(--c3)!important;border-color:var(--c3)!important;color:#fff!important}
+/* ---- roleta de idiomas ---- */
+#roul{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#1c2350,#0b0e1f 70%);color:#f6f1e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;transition:opacity .5s}
+#roul[hidden]{display:none}#roul.out{opacity:0}
+#roul h2{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;max-width:900px;text-align:center;font-size:clamp(1.2rem,3.4vw,2rem);line-height:1.3;color:#f6f1e7}#roul h2 span{white-space:nowrap}#roul h2 span:nth-child(odd){color:#f2b84b}
+#wheel{width:min(78vmin,460px);height:auto;cursor:pointer;filter:drop-shadow(0 14px 40px rgba(0,0,0,.45))}
+#wg{transform-origin:200px 200px;transition:transform 1.6s cubic-bezier(.2,.75,.2,1)}
+#wg.in{animation:win 2.2s cubic-bezier(.15,.7,.2,1) both}@keyframes win{from{transform:rotate(-540deg)}}
+.sec:hover path,.sec:focus path{fill-opacity:1;stroke:#f2b84b;stroke-width:5}.sec{outline:none}
+.rl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.rl button{color:#f6f1e7;border-color:#4a5080}
+@media(prefers-reduced-motion:reduce){#wg.in{animation:none}#wg{transition:none}}
+/* ---- palco dos slides ---- */
+.stage1{position:relative;background:linear-gradient(135deg,#fff8e6,#f6f1e7 45%,#e4e9fa);color:#14286e;border-radius:24px;padding:14px clamp(14px,2.6vw,28px) 16px;box-shadow:0 10px 40px rgba(20,40,110,.14);overflow:hidden}
+.shd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pill{display:inline-block;background:#14286e;color:#fff;border-radius:999px;padding:6px 13px;font:800 11px/1.2 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.sth{font-weight:800;color:#4a5a9a;font-size:clamp(1rem,2.2vw,1.2rem);margin:10px 4px 6px}
+.svis{min-height:310px;display:flex;align-items:center}.svis>*{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,34px);align-items:center}@media(max-width:720px){.two{grid-template-columns:1fr}.svis{min-height:0}}
+.itm{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid #f2b84b;border-radius:16px;padding:12px 16px;margin:10px 0;font-weight:800;font-size:15px;color:#14286e;animation:pop .5s both}
+.itm b{color:#ef6f50;font-size:1.35rem;min-width:2.4em}
+.stage1 svg{width:100%;height:auto;display:block;direction:ltr}.stage1 svg text{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700}
+.dk{background:#12152a;border-radius:18px;padding:10px;max-width:560px;margin:auto}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .6s both}@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.spin{transform-box:view-box;transform-origin:200px 128px;animation:spin 3.4s cubic-bezier(.15,.7,.2,1) both}@keyframes spin{from{transform:rotate(-720deg)}}
+.qp{animation:pulse 1.6s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.12)}}
+.mv{transform-box:fill-box;animation:mv 1.6s .4s cubic-bezier(.3,1.3,.5,1) both}@keyframes mv{from{transform:translateX(-240px)}}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,4vw,60px);align-items:end;height:230px;border-bottom:3px solid #14286e;padding:0 clamp(6px,3vw,40px)}
+.bars div{text-align:center}.bars b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800}.bars i{display:block;border-radius:14px 14px 0 0;transform-origin:bottom;animation:grow 1.2s cubic-bezier(.3,1.2,.5,1) both}@keyframes grow{from{transform:scaleY(0)}}
+.blab{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,4vw,60px);padding:8px clamp(6px,3vw,40px) 0;text-align:center}.blab b{display:block;font-size:1.15rem}.blab span{color:#4a5a9a;font-weight:600;font-size:14px}
+.sub1{font-weight:600;font-size:clamp(1.05rem,2.4vw,1.45rem);line-height:1.4;min-height:3.2em;margin-top:10px;padding:10px 4px 0;border-top:2px solid rgba(20,40,110,.12)}
+.sub1 w{color:#9aa3c9;opacity:1!important}.sub1 w.d{color:#14286e}.sub1 w.c{color:#14286e;background:#f2b84b}
+.bar1{display:flex;gap:4px;margin:12px 0 6px}.bar1 button{flex:1;height:8px;padding:0;border:0;border-radius:5px;background:var(--ln)}.bar1 button.d{background:var(--c3)}.bar1 button.c{background:var(--c1)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.ctl .sp{flex:1}
+/* pequeno dado que gira */
+.dice{width:44px;height:44px;perspective:240px;flex:none}
+.cube{position:relative;width:44px;height:44px;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(30deg);transition:transform .5s cubic-bezier(.3,1.15,.5,1)}
+.cube.idle{animation:idle 7s linear infinite}@keyframes idle{to{transform:rotateX(-20deg) rotateY(390deg)}}
+.f{position:absolute;inset:0;border-radius:8px;border:2px solid #14286e;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:4px}
+.f i{margin:auto;width:76%;height:76%;border-radius:50%;background:#fff}
+@media(prefers-reduced-motion:reduce){.stage1 *,.cube{animation:none!important}}
+/* ---- avaliação ---- */
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;margin:12px 0}
+.tabs,.rs{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rs{margin:8px 0}
+.q .qh{display:flex;align-items:center;gap:10px}.q .qh b{font:400 1.8rem/1 'Instrument Serif',Georgia,serif;color:var(--c2)}
+.qt{font-size:1.1rem;font-weight:600;margin:.5em 0}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.op{border-radius:14px;text-align:start;padding:10px 14px;font-weight:500;font-size:15px}.op.sel{border-color:var(--ink);background:rgba(20,40,110,.08)}
+.op:disabled{opacity:.75;cursor:default}.op.ok:disabled,.op.ko:disabled,.cf button.sel:disabled{opacity:1}
+.op.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 16%,transparent)}.op.ko{border-color:var(--ko)!important;background:color-mix(in srgb,var(--ko) 14%,transparent)}
+.cf{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}.cf button{padding:4px 12px;font-size:13px}.cf button.sel{background:var(--c3);border-color:var(--c3);color:#fff}
+.fb{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--paper);color:#14286e}.fb b{margin-inline-end:6px}
+.big{font:400 clamp(1.5rem,4vw,2.2rem)/1.15 'Instrument Serif',Georgia,serif}.big b{color:var(--c2);font-weight:400}
+.row{display:grid;grid-template-columns:70px 1fr 120px;gap:10px;align-items:center;margin:8px 0}
+.bt{height:22px;border-radius:11px;background:var(--ln);overflow:hidden;position:relative}.bt i{display:block;height:100%;width:0;background:var(--c3);transition:width .9s}.bt i.x{background:var(--c2)}
+.bt s{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);text-decoration:none}
+textarea,input[type=text],select{font:16px 'Bricolage Grotesque',system-ui,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ln);border-radius:12px;padding:8px 12px;width:100%}
+select option{color:#14286e}textarea{min-height:76px;resize:vertical}
+.part{margin:12px 0}.part label{font-weight:800}.part .n{display:block;margin-bottom:4px}
+.rd{max-height:320px;overflow:auto;background:var(--paper);color:#14286e;border-radius:14px;padding:14px 18px;font:500 1.08rem/1.7 'Bricolage Grotesque',system-ui,sans-serif;margin:10px 0}.rd p{margin:.4em 0}.rd:empty{display:none}
+.rec{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.dot{width:12px;height:12px;border-radius:50%;background:#e5484d;display:none}.rg .dot{display:inline-block;animation:pu 1s infinite}@keyframes pu{50%{opacity:.2}}
+audio{max-width:100%}
+table.rb{width:100%;border-collapse:separate;border-spacing:4px}table.rb td{vertical-align:middle}table.rb td:first-child{width:34%}
+table.rb button{width:100%;border-radius:10px;padding:8px 4px;font-size:13px}table.rb button.sel{background:var(--c3);border-color:var(--c3);color:#fff}
+table.rb button.pf{outline:3px solid var(--c2);outline-offset:1px}
+@media(max-width:640px){table.rb td:first-child{width:auto}table.rb tr{display:grid;grid-template-columns:repeat(4,1fr)}table.rb tr td:first-child{grid-column:1/-1}}
+.warn{font-size:14px;color:var(--c2);font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.sum div{background:var(--paper);color:#14286e;border-radius:14px;padding:12px}.sum b{display:block;font:400 1.9rem/1.1 'Instrument Serif',Georgia,serif;color:#ef6f50}
+ol{padding-inline-start:1.2em;color:var(--mut)}ol b{color:var(--ink)}
+[dir=rtl]{text-align:right}
+</style></head><body>
+<div id="roul" role="dialog" aria-label="Escolha a sua língua">
+ <h2 id="rtit"><span lang="pt">Escolha a sua língua</span><span lang="en">Choose your language</span><span lang="es">Elija su idioma</span><span lang="fr">Choisissez votre langue</span><span lang="ar" dir="rtl">اختر لغتك</span><span lang="hi">अपनी भाषा चुनें</span></h2>
+ <svg id="wheel" viewBox="0 0 400 400" aria-hidden="true"></svg>
+ <div class="rl" id="rl"></div>
+</div>
+<main id="main">
+<div class="top"><div class="k" data-t="kick"></div><button class="lgb" id="bLang" title="Língua"></button></div>
+<h1 data-t="title"></h1>
+<div class="n" id="vozMsg"></div>
+<div class="nav" id="nav"></div>
+
+<!-- 1 · O desafio -->
+<section class="st" id="s1">
+<div class="stage1" id="stage1">
+ <div class="shd"><span class="pill" id="sh"></span><div class="dice" aria-hidden="true"><div class="cube idle" id="cube"></div></div></div>
+ <div class="sth" id="sth"></div>
+ <div class="svis" id="vis"></div>
+ <div class="sub1" id="sub" aria-live="polite"></div>
+</div>
+<div class="bar1" id="bar1"></div>
+<div class="ctl"><button id="prev" aria-label="⏮">⏮</button><button class="pp" id="pp"></button><button id="nxt" aria-label="⏭">⏭</button><span class="sp"></span><button class="pp" data-go="2" data-t="start"></button></div>
+</section>
+
+<!-- 2 · Avaliação -->
+<section class="st" id="s2" hidden>
+<h2 data-t="q_h"></h2><p class="l" data-t="q_p"></p>
+<div id="quiz"></div>
+<div class="card"><div class="rs"><button class="pp" id="corr" data-t="corr"></button><button id="rq" data-t="reset"></button></div><div class="warn" id="qmsg"></div><div id="res"></div></div>
+<div class="rs"><button data-go="1" data-t="back"></button><button data-go="3" data-t="toTed"></button></div>
+</section>
+
+<!-- 3 · O meu TED Talk -->
+<section class="st" id="s3" hidden>
+<h2 data-t="b_h"></h2><p class="l" data-t="b_p"></p>
+<div class="card"><label for="topic"><b data-t="idea"></b></label>
+ <div class="rs"><select id="topic"></select><button class="spk" id="topicSpk">🔊</button></div><div class="rd" id="topicRd"></div>
+ <div class="rs"><b data-t="dur"></b><span class="tabs" id="dur"></span></div>
+ <div class="rs"><label for="srcL"><b data-t="write"></b></label><select id="srcL" style="width:auto"></select></div>
+ <div id="parts"></div>
+ <div class="row"><b id="wc"></b><div class="bt"><i id="wbar"></i></div><span class="n" id="wtx"></span></div>
+ <div class="n" id="wnote"></div>
+ <div class="rs"><button class="spk" id="readMine" data-t="readMine"></button></div><div class="rd" id="mineRd"></div>
+</div>
+<div class="card"><h3 data-t="tr_h"></h3><p class="n" data-t="tr_n"></p>
+ <div class="rs"><label for="trL"><b data-t="trTo"></b></label><select id="trL" style="width:auto"></select><button class="pp" id="trBtn" data-t="trBtn"></button><a class="btn" id="gtr" target="_blank" rel="noopener" data-t="gtr"></a></div>
+ <div class="n" id="trMsg"></div>
+ <textarea id="tr" data-tp="trPh" style="min-height:140px"></textarea>
+ <div class="rs"><button class="spk" id="readTr" data-t="readTr"></button></div><div class="rd" id="trRd"></div>
+</div>
+<div class="rs"><button data-go="2" data-t="toAssess"></button><button data-go="4" data-t="toRec"></button></div>
+</section>
+
+<!-- 4 · Gravar e avaliar -->
+<section class="st" id="s4" hidden>
+<h2 data-t="r_h"></h2>
+<div class="card"><h3 data-t="rec_h"></h3><p class="n" data-t="rec_n"></p>
+ <div class="rec"><button id="rb" class="pp" data-t="rec"></button><button id="sb" disabled data-t="stopR"></button><span class="dot"></span><b id="tm">0:00</b>
+ <label class="btn"><span data-t="upload"></span><input type="file" id="fi" accept="audio/*" hidden></label></div>
+ <div class="n" id="rmsg"></div><div id="recs"></div></div>
+<div class="card"><h3 data-t="rub_h"></h3><p class="n" data-t="rub_n"></p>
+ <div class="rs"><b data-t="who"></b><button id="mEu" class="on" data-t="me"></button><button id="mPr" data-t="prof"></button><button class="spk" id="rbSpk">🔊</button></div>
+ <table class="rb" id="rub"></table></div>
+<div class="card"><h3 data-t="sum_h"></h3><div class="sum" id="sum"></div></div>
+<div class="card"><b data-t="save_h"></b>
+ <ol><li data-t="save_l1"></li><li data-h="save_l2"></li><li data-h="save_l3"></li></ol>
+ <input type="text" id="nome" data-tp="name"><div class="rs"><button class="pp" id="sv" data-t="save"></button></div><div class="n" id="svmsg"></div></div>
+<div class="rs"><button data-go="3" data-t="toTed2"></button></div>
+</section>
+<script type="application/json" id="dados"></script>
+<script>
+/* ideias do Logos essencial (da Aula 1) */
+const TT={
+pt:{i:['Hoje começa o seu módulo de recuperação de Probabilidade, e vai fazê-lo de uma forma diferente: vai criar o seu próprio TED Talk.','TED é uma ideia simples: ideias que merecem ser partilhadas, explicadas por uma só pessoa, em pouco tempo, em torno de uma única ideia central.','Em Probabilidade, essa ideia é medir a incerteza com números.','Aristóteles chamava Logos ao argumento racional, a razão que organiza uma ideia.','O Logos deste módulo é tudo o que precisa de saber, explicado do princípio ao fim.','Pode ter dez minutos, cinco, ou o mínimo possível.','Vai lê-lo na sua língua, com a sua voz, e gravá-lo no telemóvel.'],
+ g:['Se o resultado se sabe de antemão, o fenómeno é determinístico; se é incerto, é aleatório.','Uma experiência aleatória tem um espaço de resultados, e um acontecimento é uma parte desse espaço.','Acontecimentos disjuntos não ocorrem juntos; se a sua união for tudo, são contrários.','Com resultados igualmente possíveis, a probabilidade é casos favoráveis a dividir por casos possíveis.','Sem igualdade, experimenta-se muitas vezes, e a frequência relativa estabiliza na probabilidade.','Uma probabilidade fica sempre entre zero e um, e a do contrário é um menos a do acontecimento.','A probabilidade da união é a soma das probabilidades, menos a da interseção.','Se já sabemos alguma coisa, o universo muda: a probabilidade condicionada é a da interseção a dividir pela do que sabemos.','Se saber um acontecimento não altera o outro, são independentes, e as probabilidades multiplicam-se.','Perante um problema, pergunte: são igualmente possíveis? Já sei alguma coisa? Um altera o outro?']},
+ar:{i:['اليوم تبدأ وحدة التعويض في الاحتمالات، وستقوم بذلك بطريقة مختلفة: ستُنشئ محاضرتك الخاصة على طريقة TED Talk.','TED فكرة بسيطة: أفكار تستحق أن تُنشر، يشرحها شخص واحد في وقت قصير حول فكرة مركزية واحدة.','في الاحتمالات، هذه الفكرة هي قياس عدم اليقين بالأرقام.','سمّى أرسطو اللوغوس الحجة العقلانية، أي العقل الذي ينظّم الفكرة.','لوغوس هذه الوحدة هو كل ما تحتاج إلى معرفته، مشروحاً من البداية إلى النهاية.','قد يستغرق عشر دقائق، أو خمساً، أو أقل وقت ممكن.','ستقرؤه بلغتك، وبصوتك، وتسجّله على هاتفك.'],
+ g:['إذا كانت النتيجة معروفة مسبقاً فالظاهرة حتمية، وإذا كانت غير مؤكدة فهي عشوائية.','للتجربة العشوائية فضاء عيّنة، والحدث جزء من هذا الفضاء.','الحدثان المنفصلان لا يقعان معاً، وإذا كان اتحادهما هو الفضاء كله فهما متتامّان.','عندما تتساوى فرص النتائج، الاحتمال هو عدد الحالات المواتية مقسوماً على عدد الحالات الممكنة.','وعندما لا تتساوى الفرص، نجرّب مرات كثيرة فيستقر التكرار النسبي عند قيمة الاحتمال.','الاحتمال دائماً بين صفر وواحد، واحتمال الحدث المتمم هو واحد ناقص احتمال الحدث.','احتمال الاتحاد هو مجموع الاحتمالين ناقص احتمال التقاطع.','إذا عرفنا شيئاً مسبقاً تغيّر الفضاء، والاحتمال الشرطي هو احتمال التقاطع مقسوماً على احتمال ما نعرفه.','إذا كانت معرفة حدث لا تغيّر احتمال الآخر فهما مستقلان، وتُضرب احتمالاتهما.','أمام أي مسألة اسأل: هل النتائج متساوية الفرص؟ هل أعرف شيئاً مسبقاً؟ هل يغيّر أحدهما الآخر؟']},
+en:{i:['Today your Probability recovery module begins, and you will do it differently: you will create your own TED Talk.','TED is a simple idea: ideas worth spreading, explained by one person, in a short time, around a single central idea.','In Probability, that idea is measuring uncertainty with numbers.','Aristotle called Logos the rational argument, the reason that organises an idea.','The Logos of this module is everything you need to know, explained from beginning to end.','It can last ten minutes, five, or the shortest possible time.','You will read it in your own language, with your own voice, and record it on your phone.'],
+ g:['If the result is known in advance, the phenomenon is deterministic; if it is uncertain, it is random.','A random experiment has a sample space, and an event is a part of that space.','Disjoint events cannot happen together; if their union is everything, they are complementary.','With equally likely outcomes, probability is favourable cases divided by possible cases.','Without equal chances, we experiment many times, and the relative frequency settles on the probability.','A probability is always between zero and one, and that of the complement is one minus that of the event.','The probability of a union is the sum of the probabilities, minus that of the intersection.','If we already know something, the universe changes: conditional probability is the intersection divided by the probability of what we know.','If knowing one event does not change the other, they are independent, and their probabilities multiply.','Facing a problem, ask: are the outcomes equally likely? Do I already know something? Does one event change the other?']},
+hi:{i:['आज से आपका प्रायिकता का पुनःप्राप्ति मॉड्यूल शुरू होता है, और आप इसे एक अलग ढंग से करेंगे: आप अपना खुद का TED Talk बनाएँगे।','TED एक सरल विचार है: ऐसे विचार जो फैलाए जाने योग्य हैं, जिन्हें एक ही व्यक्ति थोड़े समय में, एक ही केंद्रीय विचार के इर्द-गिर्द समझाता है।','प्रायिकता में, वह विचार है अनिश्चितता को संख्याओं से मापना।','अरस्तू तार्किक तर्क को लोगोस कहते थे, यानी वह विवेक जो किसी विचार को व्यवस्थित करता है।','इस मॉड्यूल का लोगोस वह सब कुछ है जो आपको जानना चाहिए, शुरू से अंत तक समझाया हुआ।','यह दस मिनट का हो सकता है, पाँच का, या कम से कम संभव समय का।','आप इसे अपनी भाषा में, अपनी आवाज़ में पढ़ेंगे और अपने फ़ोन पर रिकॉर्ड करेंगे।'],
+ g:['यदि परिणाम पहले से पता हो तो घटना नियतिवादी है; यदि अनिश्चित हो तो यादृच्छिक है।','यादृच्छिक प्रयोग का एक प्रतिदर्श समष्टि होता है, और घटना उस समष्टि का एक भाग है।','असंयुक्त घटनाएँ एक साथ नहीं होतीं; यदि उनका संघ पूरी समष्टि हो, तो वे पूरक हैं।','समसंभाव्य परिणामों में प्रायिकता अनुकूल स्थितियों को कुल संभव स्थितियों से भाग देने पर मिलती है।','समान अवसर न हों, तो प्रयोग बहुत बार किया जाता है, और सापेक्ष आवृत्ति प्रायिकता पर स्थिर हो जाती है।','प्रायिकता हमेशा शून्य और एक के बीच होती है, और पूरक घटना की प्रायिकता एक में से घटना की प्रायिकता घटाने पर मिलती है।','संघ की प्रायिकता दोनों प्रायिकताओं का योग घटा उनके सर्वनिष्ठ की प्रायिकता है।','यदि हम कुछ पहले से जानते हैं, तो समष्टि बदल जाती है: सशर्त प्रायिकता सर्वनिष्ठ की प्रायिकता को ज्ञात घटना की प्रायिकता से भाग देने पर मिलती है।','यदि एक घटना जानने से दूसरी नहीं बदलती, तो वे स्वतंत्र हैं, और उनकी प्रायिकताएँ गुणा होती हैं।','किसी भी समस्या में पूछें: क्या परिणाम समसंभाव्य हैं? क्या मैं कुछ पहले से जानता हूँ? क्या एक घटना दूसरी को बदलती है?']},
+es:{i:['Hoy empieza su módulo de recuperación de Probabilidad, y lo va a hacer de una forma diferente: va a crear su propio TED Talk.','TED es una idea sencilla: ideas que merecen ser compartidas, explicadas por una sola persona, en poco tiempo, en torno a una única idea central.','En Probabilidad, esa idea es medir la incertidumbre con números.','Aristóteles llamaba Logos al argumento racional, la razón que organiza una idea.','El Logos de este módulo es todo lo que necesita saber, explicado de principio a fin.','Puede durar diez minutos, cinco, o el mínimo posible.','Lo leerá en su idioma, con su voz, y lo grabará en el móvil.'],
+ g:['Si el resultado se conoce de antemano, el fenómeno es determinista; si es incierto, es aleatorio.','Un experimento aleatorio tiene un espacio muestral, y un suceso es una parte de ese espacio.','Los sucesos disjuntos no ocurren a la vez; si su unión es todo, son contrarios.','Con resultados equiprobables, la probabilidad es casos favorables dividido entre casos posibles.','Sin igualdad de oportunidades, se experimenta muchas veces, y la frecuencia relativa se estabiliza en la probabilidad.','Una probabilidad está siempre entre cero y uno, y la del contrario es uno menos la del suceso.','La probabilidad de la unión es la suma de las probabilidades, menos la de la intersección.','Si ya sabemos algo, el universo cambia: la probabilidad condicionada es la de la intersección dividida entre la de lo que sabemos.','Si saber un suceso no altera el otro, son independientes, y las probabilidades se multiplican.','Ante un problema, pregunte: ¿son equiprobables? ¿Ya sé algo? ¿Uno altera al otro?']},
+fr:{i:["Aujourd'hui commence votre module de rattrapage de Probabilités, et vous allez le faire autrement : vous allez créer votre propre TED Talk.","TED est une idée simple : des idées qui méritent d'être partagées, expliquées par une seule personne, en peu de temps, autour d'une seule idée centrale.","En Probabilités, cette idée est de mesurer l'incertitude avec des nombres.","Aristote appelait Logos l'argument rationnel, la raison qui organise une idée.","Le Logos de ce module, c'est tout ce que vous devez savoir, expliqué du début à la fin.","Il peut durer dix minutes, cinq, ou le minimum possible.","Vous le lirez dans votre langue, avec votre voix, et vous l'enregistrerez sur votre téléphone."],
+ g:["Si le résultat est connu d'avance, le phénomène est déterministe ; s'il est incertain, il est aléatoire.","Une expérience aléatoire a un univers des possibles, et un événement en est une partie.","Des événements disjoints ne se produisent pas ensemble ; si leur réunion est tout l'univers, ils sont contraires.","Avec des issues équiprobables, la probabilité est le nombre de cas favorables divisé par le nombre de cas possibles.","Sans équiprobabilité, on expérimente de nombreuses fois, et la fréquence relative se stabilise sur la probabilité.","Une probabilité est toujours comprise entre zéro et un, et celle du contraire vaut un moins celle de l'événement.","La probabilité d'une réunion est la somme des probabilités, moins celle de l'intersection.","Si nous savons déjà quelque chose, l'univers change : la probabilité conditionnelle est celle de l'intersection divisée par celle de ce que nous savons.","Si connaître un événement ne change pas l'autre, ils sont indépendants, et leurs probabilités se multiplient.","Face à un problème, demandez-vous : les issues sont-elles équiprobables ? Est-ce que je sais déjà quelque chose ? Un événement modifie-t-il l'autre ?"]}};
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FL={pt:'<rect width="60" height="40" fill="#d52b1e"/><rect width="24" height="40" fill="#046a38"/><circle cx="24" cy="20" r="7" fill="none" stroke="#fc0" stroke-width="2"/><rect x="21" y="16" width="6" height="8" rx="2" fill="#fff" stroke="#d52b1e"/>',
+ar:'<rect width="60" height="40" fill="#fff"/><rect width="60" height="10" fill="#ed1c24"/><rect y="30" width="60" height="10" fill="#ed1c24"/><path d="M30 11 L38 22 H34 L40 29 H20 L26 22 H22Z" fill="#00a651"/><rect x="29" y="29" width="2" height="3" fill="#7a4a1e"/>',
+en:'<rect width="60" height="40" fill="#fff"/><rect x="26" width="8" height="40" fill="#ce1124"/><rect y="16" width="60" height="8" fill="#ce1124"/>',
+hi:'<rect width="60" height="40" fill="#fff"/><rect width="60" height="13.3" fill="#f93"/><rect y="26.7" width="60" height="13.3" fill="#138808"/><circle cx="30" cy="20" r="5.2" fill="none" stroke="#000080" stroke-width="1.2"/><path d="M30 14.8V25.2M24.8 20H35.2M26.3 16.3L33.7 23.7M33.7 16.3L26.3 23.7" stroke="#000080" stroke-width=".8"/>',
+es:'<rect width="60" height="40" fill="#aa151b"/><rect y="10" width="60" height="20" fill="#f1bf00"/>',
+fr:'<rect width="60" height="40" fill="#fff"/><rect width="20" height="40" fill="#0055a4"/><rect x="40" width="20" height="40" fill="#ef4135"/>'};
+const L=[{c:'pt',n:'Português',v:'pt-PT'},{c:'ar',n:'العربية · لبنان',v:'ar-LB',rtl:1},{c:'en',n:'English',v:'en-GB'},{c:'hi',n:'हिन्दी',v:'hi-IN'},{c:'es',n:'Español',v:'es-ES'},{c:'fr',n:'Français',v:'fr-FR'}];
+
+const SAY={pt:{f:'sobre',x:'vezes',m:'menos',e:'igual a',p:'mais',b:'A barra'},en:{f:'over',x:'times',m:'minus',e:'equals',p:'plus',b:'A bar'},es:{f:'sobre',x:'por',m:'menos',e:'igual a',p:'más',b:'A barra'},
+ fr:{f:'sur',x:'fois',m:'moins',e:'égale',p:'plus',b:'A barre'},ar:{f:'على',x:'ضرب',m:'ناقص',e:'يساوي',p:'زائد',b:'A بار'},hi:{f:'बटा',x:'गुणा',m:'घटा',e:'बराबर',p:'जमा',b:'A बार'}};
+
+/* ---------- textos ---------- */
+const C={
+pt:["Esta avaliação é diferente: em vez de só responder a perguntas, vai ensinar.","Primeiro, responda a dez perguntas de probabilidade.","Em cada uma, diga também qual é a probabilidade de a sua resposta estar certa.","Assim medimos duas coisas: o que sabe, e se sabe o que sabe.","Depois, escolha uma ideia do módulo e crie o seu próprio TED Talk para a explicar.","Pode escrevê-lo na sua língua, traduzi-lo e ouvi-lo noutras línguas.","No fim, grave-o com a sua voz e avalie-o com a mesma grelha que o professor vai usar.","Quem ensina uma ideia aprende-a duas vezes."],
+en:["This assessment is different: instead of only answering questions, you will teach.","First, answer ten probability questions.","For each one, also say how likely it is that your answer is right.","This way we measure two things: what you know, and whether you know what you know.","Then choose one idea from the module and create your own TED Talk to explain it.","You can write it in your own language, translate it and listen to it in other languages.","Finally, record it with your own voice and assess it with the same grid your teacher will use.","Whoever teaches an idea learns it twice."],
+es:["Esta evaluación es diferente: en lugar de solo responder preguntas, va a enseñar.","Primero, responda a diez preguntas de probabilidad.","En cada una, diga también cuál es la probabilidad de que su respuesta sea correcta.","Así medimos dos cosas: lo que sabe, y si sabe lo que sabe.","Después, elija una idea del módulo y cree su propio TED Talk para explicarla.","Puede escribirlo en su idioma, traducirlo y escucharlo en otros idiomas.","Al final, grábelo con su voz y evalúelo con la misma rúbrica que usará el profesor.","Quien enseña una idea la aprende dos veces."],
+fr:["Cette évaluation est différente : au lieu de seulement répondre à des questions, vous allez enseigner.","D'abord, répondez à dix questions de probabilités.","Pour chacune, indiquez aussi la probabilité que votre réponse soit juste.","Ainsi, nous mesurons deux choses : ce que vous savez, et si vous savez ce que vous savez.","Ensuite, choisissez une idée du module et créez votre propre TED Talk pour l'expliquer.","Vous pouvez l'écrire dans votre langue, le traduire et l'écouter dans d'autres langues.","Enfin, enregistrez-le avec votre voix et évaluez-le avec la même grille que votre professeur utilisera.","Celui qui enseigne une idée l'apprend deux fois."],
+ar:["هذا التقييم مختلف: بدلاً من الاكتفاء بالإجابة عن الأسئلة، ستقوم أنت بالتعليم.","أولاً، أجب عن عشرة أسئلة في الاحتمالات.","وفي كل سؤال، قل أيضاً ما احتمال أن تكون إجابتك صحيحة.","بهذا نقيس أمرين: ما تعرفه، وهل تعرف حقاً ما تعرفه.","بعد ذلك، اختر فكرة من الوحدة وأنشئ محاضرتك الخاصة على طريقة TED Talk لشرحها.","يمكنك أن تكتبها بلغتك، وأن تترجمها وتستمع إليها بلغات أخرى.","في النهاية، سجّلها بصوتك وقيّمها بالشبكة نفسها التي سيستخدمها الأستاذ.","من يعلّم فكرة يتعلّمها مرتين."],
+hi:["यह मूल्यांकन अलग है: केवल प्रश्नों के उत्तर देने के बजाय, आप पढ़ाएँगे।","पहले, प्रायिकता के दस प्रश्नों के उत्तर दें।","हर प्रश्न में यह भी बताएँ कि आपके उत्तर के सही होने की प्रायिकता कितनी है।","इस तरह हम दो चीज़ें मापते हैं: आप क्या जानते हैं, और क्या आप जानते हैं कि आप क्या जानते हैं।","फिर मॉड्यूल का एक विचार चुनें और उसे समझाने के लिए अपना खुद का TED Talk बनाएँ।","आप इसे अपनी भाषा में लिख सकते हैं, इसका अनुवाद कर सकते हैं और इसे दूसरी भाषाओं में सुन सकते हैं।","अंत में, इसे अपनी आवाज़ में रिकॉर्ड करें और उसी तालिका से इसका मूल्यांकन करें जिसका उपयोग आपके शिक्षक करेंगे।","जो किसी विचार को पढ़ाता है, वह उसे दो बार सीखता है।"]};
+const CF={pt:'Probabilidade de estar certo:',en:'Chance that I am right:',es:'Probabilidad de acertar:',fr:"Probabilité d'avoir raison :",ar:'احتمال أن أكون على صواب:',hi:'मेरे सही होने की प्रायिकता:'};
+/* perguntas: a = índice da resposta certa; o = opções (comuns ou por língua); g = ideia do Logos relacionada */
+const Q=[
+{a:2,g:3,o:['1/6','1/3','1/2','2/3'],t:{pt:"Uma roleta tem seis setores iguais: futebol, basquetebol, ténis de mesa, voleibol, natação e atletismo. Qual é a probabilidade de sair um desporto coletivo?",en:"A spinner has six equal sectors: football, basketball, table tennis, volleyball, swimming and athletics. What is the probability of landing on a team sport?",es:"Una ruleta tiene seis sectores iguales: fútbol, baloncesto, tenis de mesa, voleibol, natación y atletismo. ¿Cuál es la probabilidad de que salga un deporte de equipo?",fr:"Une roue a six secteurs égaux : football, basket-ball, tennis de table, volley-ball, natation et athlétisme. Quelle est la probabilité de tomber sur un sport collectif ?",ar:"دولاب فيه ستة قطاعات متساوية: كرة القدم، كرة السلة، كرة الطاولة، الكرة الطائرة، السباحة وألعاب القوى. ما احتمال أن يقع على رياضة جماعية؟",hi:"एक चक्री में छह बराबर भाग हैं: फ़ुटबॉल, बास्केटबॉल, टेबल टेनिस, वॉलीबॉल, तैराकी और एथलेटिक्स। किसी टीम खेल के आने की प्रायिकता क्या है?"},
+ e:{pt:"Os desportos coletivos são futebol, basquetebol e voleibol: 3 casos favoráveis em 6 possíveis. 3/6 = 1/2.",en:"The team sports are football, basketball and volleyball: 3 favourable cases out of 6 possible. 3/6 = 1/2.",es:"Los deportes de equipo son fútbol, baloncesto y voleibol: 3 casos favorables de 6 posibles. 3/6 = 1/2.",fr:"Les sports collectifs sont le football, le basket-ball et le volley-ball : 3 cas favorables sur 6 possibles. 3/6 = 1/2.",ar:"الرياضات الجماعية هي كرة القدم وكرة السلة والكرة الطائرة: 3 حالات مواتية من 6 ممكنة. 3/6 = 1/2.",hi:"टीम खेल फ़ुटबॉल, बास्केटबॉल और वॉलीबॉल हैं: 6 संभव स्थितियों में से 3 अनुकूल। 3/6 = 1/2।"}},
+{a:2,g:0,t:{pt:"Qual destas é uma experiência aleatória?",en:"Which of these is a random experiment?",es:"¿Cuál de estos es un experimento aleatorio?",fr:"Laquelle de ces expériences est aléatoire ?",ar:"أيّ ممّا يلي تجربة عشوائية؟",hi:"इनमें से कौन-सा एक यादृच्छिक प्रयोग है?"},
+ o:{pt:["Aquecer água até ferver","Largar uma bola numa rampa","Tirar um bombom de uma caixa sem olhar","Calcular 2 + 2"],en:["Heating water until it boils","Letting a ball roll down a ramp","Taking a chocolate from a box without looking","Working out 2 + 2"],es:["Calentar agua hasta que hierva","Soltar una pelota en una rampa","Sacar un bombón de una caja sin mirar","Calcular 2 + 2"],fr:["Chauffer de l'eau jusqu'à ébullition","Lâcher une balle sur une rampe","Prendre un chocolat dans une boîte sans regarder","Calculer 2 + 2"],ar:["تسخين الماء حتى يغلي","ترك كرة تنزلق على منحدر","سحب قطعة شوكولاتة من علبة دون النظر","حساب 2 + 2"],hi:["पानी को उबलने तक गर्म करना","किसी गेंद को ढलान पर छोड़ना","बिना देखे डिब्बे से एक चॉकलेट निकालना","2 + 2 की गणना करना"]},
+ e:{pt:"Só no bombom o resultado é incerto. Nas outras, sabe-se o resultado de antemão: são fenómenos determinísticos.",en:"Only with the chocolate is the result uncertain. In the others, the result is known in advance: they are deterministic.",es:"Solo con el bombón el resultado es incierto. En los demás, el resultado se conoce de antemano: son deterministas.",fr:"Seul le chocolat donne un résultat incertain. Pour les autres, le résultat est connu d'avance : ils sont déterministes.",ar:"النتيجة غير مؤكدة فقط في حالة الشوكولاتة. في الحالات الأخرى نعرف النتيجة مسبقاً: إنها ظواهر حتمية.",hi:"केवल चॉकलेट वाले में परिणाम अनिश्चित है। बाकी में परिणाम पहले से पता है: वे नियतिवादी हैं।"}},
+{a:1,g:2,t:{pt:"Na mesma roleta, os acontecimentos «sair um desporto aquático» e «sair um desporto coletivo» são:",en:"On the same spinner, the events “a water sport” and “a team sport” are:",es:"En la misma ruleta, los sucesos «salir un deporte acuático» y «salir un deporte de equipo» son:",fr:"Sur la même roue, les événements « un sport aquatique » et « un sport collectif » sont :",ar:"في الدولاب نفسه، الحدثان «رياضة مائية» و«رياضة جماعية» هما:",hi:"उसी चक्री पर, घटनाएँ “जल खेल आना” और “टीम खेल आना” हैं:"},
+ o:{pt:["Contrários","Disjuntos, mas não contrários","Compatíveis","O mesmo acontecimento"],en:["Complementary","Disjoint, but not complementary","Compatible (can happen together)","The same event"],es:["Contrarios","Disjuntos, pero no contrarios","Compatibles","El mismo suceso"],fr:["Contraires","Disjoints, mais pas contraires","Compatibles","Le même événement"],ar:["متتامّان","منفصلان، لكنهما غير متتامّين","متوافقان (يمكن أن يقعا معاً)","الحدث نفسه"],hi:["पूरक","असंयुक्त, पर पूरक नहीं","संगत (एक साथ हो सकती हैं)","एक ही घटना"]},
+ e:{pt:"Nunca acontecem juntos, por isso são disjuntos. Mas a união não cobre tudo: ténis de mesa e atletismo ficam de fora, por isso não são contrários.",en:"They never happen together, so they are disjoint. But their union does not cover everything: table tennis and athletics are left out, so they are not complementary.",es:"Nunca ocurren a la vez, así que son disjuntos. Pero su unión no lo cubre todo: el tenis de mesa y el atletismo quedan fuera, así que no son contrarios.",fr:"Ils ne se produisent jamais ensemble, donc ils sont disjoints. Mais leur réunion ne couvre pas tout : le tennis de table et l'athlétisme restent dehors, donc ils ne sont pas contraires.",ar:"لا يقعان معاً أبداً، لذا هما منفصلان. لكن اتحادهما لا يغطي كل شيء: كرة الطاولة وألعاب القوى خارجه، لذا ليسا متتامّين.",hi:"वे कभी एक साथ नहीं होतीं, इसलिए असंयुक्त हैं। पर उनका संघ सब कुछ नहीं ढकता: टेबल टेनिस और एथलेटिक्स बाहर रह जाते हैं, इसलिए वे पूरक नहीं हैं।"}},
+{a:2,g:3,o:['4/9','1/2','5/9','2/3'],t:{pt:"O António e a Beatriz lançam dois dados e somam os pontos. O António lava a louça se a soma for 5, 6, 7 ou 8. Qual é a probabilidade de o António lavar a louça?",en:"António and Beatriz roll two dice and add the points. António washes the dishes if the sum is 5, 6, 7 or 8. What is the probability that António washes the dishes?",es:"António y Beatriz lanzan dos dados y suman los puntos. António friega los platos si la suma es 5, 6, 7 u 8. ¿Cuál es la probabilidad de que António friegue los platos?",fr:"António et Beatriz lancent deux dés et additionnent les points. António fait la vaisselle si la somme est 5, 6, 7 ou 8. Quelle est la probabilité qu'António fasse la vaisselle ?",ar:"يرمي أنطونيو وبياتريس حجري نرد ويجمعان النقاط. يغسل أنطونيو الصحون إذا كان المجموع 5 أو 6 أو 7 أو 8. ما احتمال أن يغسل أنطونيو الصحون؟",hi:"अंतोनियो और बेआत्रिस दो पासे फेंकते हैं और अंक जोड़ते हैं। अगर योग 5, 6, 7 या 8 हो तो अंतोनियो बर्तन धोता है। अंतोनियो के बर्तन धोने की प्रायिकता क्या है?"},
+ e:{pt:"Há 36 pares possíveis. A soma 5 sai de 4 maneiras, a 6 de 5, a 7 de 6 e a 8 de 5: 20 em 36, ou seja, 5/9.",en:"There are 36 possible pairs. A sum of 5 comes up in 4 ways, 6 in 5, 7 in 6 and 8 in 5: 20 out of 36, that is, 5/9.",es:"Hay 36 pares posibles. La suma 5 sale de 4 maneras, la 6 de 5, la 7 de 6 y la 8 de 5: 20 de 36, es decir, 5/9.",fr:"Il y a 36 couples possibles. La somme 5 sort de 4 façons, 6 de 5, 7 de 6 et 8 de 5 : 20 sur 36, soit 5/9.",ar:"هناك 36 زوجاً ممكناً. المجموع 5 يظهر بـ4 طرق، و6 بـ5، و7 بـ6، و8 بـ5: أي 20 من 36، وهو 5/9.",hi:"36 संभव जोड़े हैं। योग 5 के 4 तरीके, 6 के 5, 7 के 6 और 8 के 5 हैं: 36 में से 20, यानी 5/9।"}},
+{a:1,g:4,t:{pt:"Um pionés pode cair de lado ou sobre a base, mas não com a mesma hipótese. Como se determina a probabilidade de cair sobre a base?",en:"A drawing pin can land on its side or on its base, but not with equal chances. How do we find the probability of it landing on its base?",es:"Una chincheta puede caer de lado o sobre la base, pero no con la misma probabilidad. ¿Cómo se determina la probabilidad de que caiga sobre la base?",fr:"Une punaise peut tomber sur le côté ou sur sa base, mais pas avec les mêmes chances. Comment détermine-t-on la probabilité qu'elle tombe sur sa base ?",ar:"يمكن لدبوس الضغط أن يسقط على جانبه أو على قاعدته، لكن ليس بالفرصة نفسها. كيف نحدد احتمال أن يسقط على قاعدته؟",hi:"एक ड्रॉइंग पिन करवट पर या अपने आधार पर गिर सकती है, पर बराबर अवसर से नहीं। उसके आधार पर गिरने की प्रायिकता कैसे ज्ञात करें?"},
+ o:{pt:["Pela regra de Laplace: 1/2","Lançando-o muitas vezes e vendo onde estabiliza a frequência relativa","Não é possível saber","Lançando-o 10 vezes"],en:["With Laplace's rule: 1/2","Dropping it many times and seeing where the relative frequency settles","It cannot be known","Dropping it 10 times"],es:["Con la regla de Laplace: 1/2","Lanzándola muchas veces y viendo dónde se estabiliza la frecuencia relativa","No se puede saber","Lanzándola 10 veces"],fr:["Avec la règle de Laplace : 1/2","En la lançant de nombreuses fois et en regardant où se stabilise la fréquence relative","On ne peut pas le savoir","En la lançant 10 fois"],ar:["بقاعدة لابلاس: 1/2","برميه مرات كثيرة وملاحظة القيمة التي يستقر عندها التكرار النسبي","لا يمكن معرفة ذلك","برميه 10 مرات"],hi:["लाप्लास के नियम से: 1/2","उसे बहुत बार गिराकर और यह देखकर कि सापेक्ष आवृत्ति कहाँ स्थिर होती है","यह जाना नहीं जा सकता","उसे 10 बार गिराकर"]},
+ e:{pt:"Os resultados não têm a mesma hipótese, por isso Laplace não serve. Experimenta-se muitas vezes: a frequência relativa estabiliza na probabilidade. Dez lançamentos são poucos.",en:"The outcomes are not equally likely, so Laplace does not apply. We experiment many times: the relative frequency settles on the probability. Ten drops are too few.",es:"Los resultados no son equiprobables, así que Laplace no sirve. Se experimenta muchas veces: la frecuencia relativa se estabiliza en la probabilidad. Diez lanzamientos son pocos.",fr:"Les issues ne sont pas équiprobables, donc Laplace ne s'applique pas. On expérimente de nombreuses fois : la fréquence relative se stabilise sur la probabilité. Dix lancers, c'est trop peu.",ar:"النتائج ليست متساوية الفرص، لذا لا تصلح قاعدة لابلاس. نجرّب مرات كثيرة فيستقر التكرار النسبي عند الاحتمال. عشر رميات قليلة جداً.",hi:"परिणाम समसंभाव्य नहीं हैं, इसलिए लाप्लास लागू नहीं होता। बहुत बार प्रयोग करते हैं: सापेक्ष आवृत्ति प्रायिकता पर स्थिर हो जाती है। दस बार बहुत कम है।"}},
+{a:1,g:5,o:['0,35','0,65','1,35','0,5'],t:{pt:"Se P(A) = 0,35, qual é a probabilidade do acontecimento contrário de A?",en:"If P(A) = 0.35, what is the probability of the complement of A?",es:"Si P(A) = 0,35, ¿cuál es la probabilidad del suceso contrario de A?",fr:"Si P(A) = 0,35, quelle est la probabilité de l'événement contraire de A ?",ar:"إذا كان P(A) = 0.35، فما احتمال الحدث المتمم لـ A؟",hi:"यदि P(A) = 0.35 है, तो A की पूरक घटना की प्रायिकता क्या है?"},
+ e:{pt:"Regra do contrário: P(Ā) = 1 − P(A) = 1 − 0,35 = 0,65.",en:"Complement rule: P(Ā) = 1 − P(A) = 1 − 0.35 = 0.65.",es:"Regla del contrario: P(Ā) = 1 − P(A) = 1 − 0,35 = 0,65.",fr:"Règle du contraire : P(Ā) = 1 − P(A) = 1 − 0,35 = 0,65.",ar:"قاعدة الحدث المتمم: P(Ā) = 1 − P(A) = 1 − 0.35 = 0.65.",hi:"पूरक नियम: P(Ā) = 1 − P(A) = 1 − 0.35 = 0.65।"}},
+{a:1,g:6,o:['10','12','15','25'],t:{pt:"Numa turma de 27 alunos, 22 usam Instagram, 15 usam WhatsApp e 2 não usam nenhum dos dois. Quantos usam os dois?",en:"In a class of 27 students, 22 use Instagram, 15 use WhatsApp and 2 use neither. How many use both?",es:"En una clase de 27 alumnos, 22 usan Instagram, 15 usan WhatsApp y 2 no usan ninguno. ¿Cuántos usan los dos?",fr:"Dans une classe de 27 élèves, 22 utilisent Instagram, 15 utilisent WhatsApp et 2 n'utilisent ni l'un ni l'autre. Combien utilisent les deux ?",ar:"في صف من 27 طالباً، يستخدم 22 إنستغرام، و15 واتساب، و2 لا يستخدمان أيّاً منهما. كم طالباً يستخدم الاثنين؟",hi:"27 विद्यार्थियों की एक कक्षा में, 22 इंस्टाग्राम, 15 व्हाट्सऐप का उपयोग करते हैं और 2 किसी का नहीं। कितने दोनों का उपयोग करते हैं?"},
+ e:{pt:"25 usam pelo menos um. 22 + 15 = 37, mais 12 do que 25: são os 12 contados duas vezes, os que usam os dois.",en:"25 use at least one. 22 + 15 = 37, which is 12 more than 25: those 12 were counted twice, they use both.",es:"25 usan al menos uno. 22 + 15 = 37, que son 12 más que 25: esos 12 se contaron dos veces, usan los dos.",fr:"25 utilisent au moins l'un des deux. 22 + 15 = 37, soit 12 de plus que 25 : ces 12 ont été comptés deux fois, ils utilisent les deux.",ar:"25 يستخدمون واحداً على الأقل. 22 + 15 = 37، أي أكثر من 25 بـ12: هؤلاء الـ12 حُسبوا مرتين، فهم يستخدمون الاثنين.",hi:"25 कम से कम एक का उपयोग करते हैं। 22 + 15 = 37, जो 25 से 12 अधिक है: वे 12 दो बार गिने गए, वे दोनों का उपयोग करते हैं।"}},
+{a:1,g:7,o:['12/27','12/22','15/27','12/15'],t:{pt:"Na mesma turma, escolhe-se ao acaso um aluno que usa Instagram. Qual é a probabilidade de também usar WhatsApp?",en:"In the same class, a student who uses Instagram is chosen at random. What is the probability that they also use WhatsApp?",es:"En la misma clase, se elige al azar un alumno que usa Instagram. ¿Cuál es la probabilidad de que también use WhatsApp?",fr:"Dans la même classe, on choisit au hasard un élève qui utilise Instagram. Quelle est la probabilité qu'il utilise aussi WhatsApp ?",ar:"في الصف نفسه، نختار عشوائياً طالباً يستخدم إنستغرام. ما احتمال أن يستخدم واتساب أيضاً؟",hi:"उसी कक्षा में, इंस्टाग्राम उपयोग करने वाले एक विद्यार्थी को यादृच्छिक रूप से चुना जाता है। उसके व्हाट्सऐप भी उपयोग करने की प्रायिकता क्या है?"},
+ e:{pt:"Já sabemos que usa Instagram, por isso o universo passa a ser 22. Desses, 12 usam WhatsApp: 12/22 = 6/11. É uma probabilidade condicionada.",en:"We already know they use Instagram, so the universe becomes 22. Of those, 12 use WhatsApp: 12/22 = 6/11. This is a conditional probability.",es:"Ya sabemos que usa Instagram, así que el universo pasa a ser 22. De ellos, 12 usan WhatsApp: 12/22 = 6/11. Es una probabilidad condicionada.",fr:"On sait déjà qu'il utilise Instagram : l'univers devient 22. Parmi eux, 12 utilisent WhatsApp : 12/22 = 6/11. C'est une probabilité conditionnelle.",ar:"نعرف مسبقاً أنه يستخدم إنستغرام، فيصبح الفضاء 22. من بينهم 12 يستخدمون واتساب: 12/22 = 6/11. هذا احتمال شرطي.",hi:"हम पहले से जानते हैं कि वह इंस्टाग्राम उपयोग करता है, इसलिए समष्टि 22 हो जाती है। उनमें से 12 व्हाट्सऐप उपयोग करते हैं: 12/22 = 6/11। यह सशर्त प्रायिकता है।"}},
+{a:2,g:8,o:['0,64','0,8','0,96','0,04'],t:{pt:"O João acerta 80% dos lançamentos livres, e cada lançamento é independente do anterior. Faz dois lançamentos. Qual é a probabilidade de acertar pelo menos um?",en:"João scores 80% of his free throws, and each throw is independent of the previous one. He takes two throws. What is the probability that he scores at least one?",es:"João encesta el 80% de sus tiros libres, y cada tiro es independiente del anterior. Hace dos tiros. ¿Cuál es la probabilidad de encestar al menos uno?",fr:"João réussit 80 % de ses lancers francs, et chaque lancer est indépendant du précédent. Il fait deux lancers. Quelle est la probabilité qu'il en réussisse au moins un ?",ar:"يسجّل جواو 80% من رمياته الحرة، وكل رمية مستقلة عن السابقة. يقوم برميتين. ما احتمال أن يسجّل واحدة على الأقل؟",hi:"जोआओ 80% फ़्री थ्रो में सफल होता है, और हर थ्रो पिछले से स्वतंत्र है। वह दो थ्रो करता है। कम से कम एक में सफल होने की प्रायिकता क्या है?"},
+ e:{pt:"Falhar os dois: 0,2 × 0,2 = 0,04. Acertar pelo menos um é o contrário: 1 − 0,04 = 0,96.",en:"Missing both: 0.2 × 0.2 = 0.04. Scoring at least one is the complement: 1 − 0.04 = 0.96.",es:"Fallar los dos: 0,2 × 0,2 = 0,04. Encestar al menos uno es el contrario: 1 − 0,04 = 0,96.",fr:"Rater les deux : 0,2 × 0,2 = 0,04. En réussir au moins un est le contraire : 1 − 0,04 = 0,96.",ar:"إخفاق الرميتين: 0.2 × 0.2 = 0.04. تسجيل واحدة على الأقل هو الحدث المتمم: 1 − 0.04 = 0.96.",hi:"दोनों चूकना: 0.2 × 0.2 = 0.04। कम से कम एक में सफल होना इसका पूरक है: 1 − 0.04 = 0.96।"}},
+{a:1,g:8,o:['1/9','1/12','1/6','2/9'],t:{pt:"Um saco tem 9 bolas, 3 das quais pretas. Tiram-se duas, sem reposição. Qual é a probabilidade de as duas serem pretas?",en:"A bag has 9 balls, 3 of them black. Two are drawn without replacement. What is the probability that both are black?",es:"Una bolsa tiene 9 bolas, 3 de ellas negras. Se sacan dos, sin reposición. ¿Cuál es la probabilidad de que las dos sean negras?",fr:"Un sac contient 9 boules, dont 3 noires. On en tire deux, sans remise. Quelle est la probabilité que les deux soient noires ?",ar:"في كيس 9 كرات، 3 منها سوداء. نسحب كرتين دون إرجاع. ما احتمال أن تكون الكرتان سوداوين؟",hi:"एक थैले में 9 गेंदें हैं, जिनमें से 3 काली हैं। बिना वापस रखे दो गेंदें निकाली जाती हैं। दोनों के काली होने की प्रायिकता क्या है?"},
+ e:{pt:"Primeira preta: 3/9. Sem reposição, ficam 2 pretas em 8: 2/8. 3/9 × 2/8 = 1/12. Com reposição seria 1/9.",en:"First black: 3/9. Without replacement, 2 black remain out of 8: 2/8. 3/9 × 2/8 = 1/12. With replacement it would be 1/9.",es:"Primera negra: 3/9. Sin reposición, quedan 2 negras de 8: 2/8. 3/9 × 2/8 = 1/12. Con reposición sería 1/9.",fr:"Première noire : 3/9. Sans remise, il reste 2 noires sur 8 : 2/8. 3/9 × 2/8 = 1/12. Avec remise, ce serait 1/9.",ar:"الأولى سوداء: 3/9. دون إرجاع تبقى 2 سوداوان من 8: 2/8. 3/9 × 2/8 = 1/12. مع الإرجاع يكون 1/9.",hi:"पहली काली: 3/9। बिना वापस रखे, 8 में से 2 काली बचती हैं: 2/8। 3/9 × 2/8 = 1/12। वापस रखने पर यह 1/9 होता।"}}];
+const B={pt:[["Abertura","Uma pergunta ou situação do dia a dia que prenda quem ouve."],["Ideia central","Numa só frase: a ideia de probabilidade que vai explicar."],["Exemplo","Um exemplo concreto, com números."],["Raciocínio","Mostre o cálculo ou o raciocínio, passo a passo."],["Fecho","O que quem ouve deve levar consigo."]],
+en:[["Opening","A question or everyday situation that grabs the listener."],["Central idea","In one sentence: the probability idea you will explain."],["Example","A concrete example, with numbers."],["Reasoning","Show the calculation or reasoning, step by step."],["Closing","What the listener should take away."]],
+es:[["Apertura","Una pregunta o situación cotidiana que atrape a quien escucha."],["Idea central","En una sola frase: la idea de probabilidad que va a explicar."],["Ejemplo","Un ejemplo concreto, con números."],["Razonamiento","Muestre el cálculo o el razonamiento, paso a paso."],["Cierre","Lo que quien escucha debe llevarse."]],
+fr:[["Ouverture","Une question ou une situation du quotidien qui accroche l'auditeur."],["Idée centrale","En une seule phrase : l'idée de probabilité que vous allez expliquer."],["Exemple","Un exemple concret, avec des nombres."],["Raisonnement","Montrez le calcul ou le raisonnement, étape par étape."],["Conclusion","Ce que l'auditeur doit retenir."]],
+ar:[["الافتتاح","سؤال أو موقف من الحياة اليومية يشدّ انتباه المستمع."],["الفكرة المركزية","في جملة واحدة: فكرة الاحتمال التي ستشرحها."],["مثال","مثال ملموس، بالأرقام."],["الاستدلال","اعرض الحساب أو الاستدلال خطوة بخطوة."],["الخاتمة","ما يجب أن يحمله المستمع معه."]],
+hi:[["शुरुआत","कोई प्रश्न या रोज़मर्रा की स्थिति जो सुनने वाले का ध्यान खींचे।"],["केंद्रीय विचार","एक ही वाक्य में: प्रायिकता का वह विचार जिसे आप समझाएँगे।"],["उदाहरण","संख्याओं के साथ एक ठोस उदाहरण।"],["तर्क","गणना या तर्क को चरण-दर-चरण दिखाएँ।"],["समापन","सुनने वाले को क्या याद रखना चाहिए।"]]};
+const R={pt:[["Rigor científico","Os conceitos e os cálculos estão corretos."],["Ideia central","Há uma só ideia, clara, que atravessa todo o talk."],["Exemplo","O exemplo é do dia a dia e tem números."],["Estrutura","Tem abertura, desenvolvimento e fecho."],["Voz e tempo","Fala com clareza, a bom ritmo, dentro do tempo escolhido."]],
+en:[["Scientific rigour","Concepts and calculations are correct."],["Central idea","There is one clear idea running through the whole talk."],["Example","The example is from everyday life and has numbers."],["Structure","It has an opening, a development and a closing."],["Voice and time","Speaks clearly, at a good pace, within the chosen time."]],
+es:[["Rigor científico","Los conceptos y los cálculos son correctos."],["Idea central","Hay una sola idea, clara, que recorre todo el talk."],["Ejemplo","El ejemplo es cotidiano y tiene números."],["Estructura","Tiene apertura, desarrollo y cierre."],["Voz y tiempo","Habla con claridad, a buen ritmo, dentro del tiempo elegido."]],
+fr:[["Rigueur scientifique","Les notions et les calculs sont justes."],["Idée centrale","Une seule idée claire traverse tout le talk."],["Exemple","L'exemple vient du quotidien et contient des nombres."],["Structure","Il y a une ouverture, un développement et une conclusion."],["Voix et durée","Parle clairement, à bon rythme, dans le temps choisi."]],
+ar:[["الدقة العلمية","المفاهيم والحسابات صحيحة."],["الفكرة المركزية","هناك فكرة واحدة واضحة تمتد عبر المحاضرة كلها."],["المثال","المثال من الحياة اليومية وفيه أرقام."],["البنية","فيها افتتاح وعرض وخاتمة."],["الصوت والوقت","يتكلم بوضوح، وبإيقاع جيد، ضمن الوقت المختار."]],
+hi:[["वैज्ञानिक सटीकता","अवधारणाएँ और गणनाएँ सही हैं।"],["केंद्रीय विचार","पूरे टॉक में एक ही स्पष्ट विचार चलता है।"],["उदाहरण","उदाहरण रोज़मर्रा का है और उसमें संख्याएँ हैं।"],["संरचना","इसमें शुरुआत, विकास और समापन है।"],["आवाज़ और समय","स्पष्ट बोलता है, अच्छी गति से, चुने हुए समय में।"]]};
+const LV={pt:["Ainda não","Em parte","Bem","Muito bem"],en:["Not yet","Partly","Well","Very well"],es:["Todavía no","En parte","Bien","Muy bien"],fr:["Pas encore","En partie","Bien","Très bien"],ar:["ليس بعد","جزئياً","جيد","جيد جداً"],hi:["अभी नहीं","आंशिक रूप से","अच्छा","बहुत अच्छा"]};
+
+/* ---------- interface nas 6 línguas: [pt, en, es, fr, ar, hi] ---------- */
+const LI={pt:0,en:1,es:2,fr:3,ar:4,hi:5};
+const U={
+kick:["Avaliação inversa · Módulo P5 · Probabilidade","Reverse assessment · Module P5 · Probability","Evaluación inversa · Módulo P5 · Probabilidad","Évaluation inversée · Module P5 · Probabilités","تقييم معكوس · الوحدة P5 · الاحتمالات","उलटा मूल्यांकन · मॉड्यूल P5 · प्रायिकता"],
+title:["O seu TED Talk de Probabilidade","Your Probability TED Talk","Su TED Talk de Probabilidad","Votre TED Talk de Probabilités","محاضرتك على طريقة TED Talk في الاحتمالات","प्रायिकता पर आपका TED Talk"],
+nav1:["1 · O desafio","1 · The challenge","1 · El desafío","1 · Le défi","1 · التحدي","1 · चुनौती"],
+nav2:["2 · Avaliação","2 · Assessment","2 · Evaluación","2 · Évaluation","2 · التقييم","2 · मूल्यांकन"],
+nav3:["3 · O meu TED Talk","3 · My TED Talk","3 · Mi TED Talk","3 · Mon TED Talk","3 · محاضرتي","3 · मेरा TED Talk"],
+nav4:["4 · Gravar e avaliar","4 · Record and assess","4 · Grabar y evaluar","4 · Enregistrer et évaluer","4 · التسجيل والتقييم","4 · रिकॉर्ड और मूल्यांकन"],
+listen:["▶ Ouvir","▶ Listen","▶ Escuchar","▶ Écouter","▶ استمع","▶ सुनें"],
+pause:["⏸ Pausa","⏸ Pause","⏸ Pausa","⏸ Pause","⏸ إيقاف","⏸ रोकें"],
+start:["Começar a avaliação →","Start the assessment →","Empezar la evaluación →","Commencer l'évaluation →","ابدأ التقييم ←","मूल्यांकन शुरू करें →"],
+tagP:["PASEO · Perfil dos Alunos","PASEO · Students' Profile","PASEO · Perfil de los Alumnos","PASEO · Profil des élèves","PASEO · ملف الطلاب","PASEO · विद्यार्थी प्रोफ़ाइल"],
+tagC:["Cidadania","Citizenship","Ciudadanía","Citoyenneté","المواطنة","नागरिकता"],
+tagA:["Critérios de avaliação","Assessment criteria","Criterios de evaluación","Critères d'évaluation","معايير التقييم","मूल्यांकन मानदंड"],
+tagD:["O desafio","The challenge","El desafío","Le défi","التحدي","चुनौती"],
+q_h:["Avaliação: o que sei, e se sei o que sei","Assessment: what I know, and whether I know what I know","Evaluación: lo que sé, y si sé lo que sé","Évaluation : ce que je sais, et si je sais ce que je sais","التقييم: ما أعرفه، وهل أعرف ما أعرفه","मूल्यांकन: मैं क्या जानता हूँ, और क्या मैं जानता हूँ कि मैं क्या जानता हूँ"],
+q_p:["Para cada pergunta, escolha a resposta e diga qual é a probabilidade de estar certo. Quem diz 75 % e está bem calibrado acerta cerca de 3 em cada 4 vezes.","For each question, choose the answer and say how likely you are to be right. A well-calibrated person who says 75% is right about 3 times out of 4.","Para cada pregunta, elija la respuesta y diga cuál es la probabilidad de acertar. Quien dice 75 % y está bien calibrado acierta unas 3 de cada 4 veces.","Pour chaque question, choisissez la réponse et indiquez la probabilité d'avoir raison. Une personne bien calibrée qui dit 75 % a raison environ 3 fois sur 4.","في كل سؤال، اختر الإجابة وقل ما احتمال أن تكون على صواب. الشخص المعاير جيداً الذي يقول 75% يصيب نحو 3 مرات من كل 4.","हर प्रश्न के लिए उत्तर चुनें और बताएँ कि आपके सही होने की प्रायिकता कितनी है। अच्छी तरह संतुलित व्यक्ति जो 75% कहता है, लगभग 4 में से 3 बार सही होता है।"],
+corr:["✓ Corrigir","✓ Check","✓ Corregir","✓ Corriger","✓ تصحيح","✓ जाँचें"],
+reset:["↺ Recomeçar","↺ Start again","↺ Empezar de nuevo","↺ Recommencer","↺ إعادة البدء","↺ फिर से शुरू करें"],
+resetc:["Carregue outra vez para apagar as respostas","Press again to erase the answers","Pulse otra vez para borrar las respuestas","Appuyez encore pour effacer les réponses","اضغط مرة أخرى لمسح الإجابات","उत्तर मिटाने के लिए फिर से दबाएँ"],
+back:["← Voltar","← Back","← Volver","← Retour","→ رجوع","← वापस"],
+toTed:["Continuar para o TED Talk →","Continue to the TED Talk →","Continuar al TED Talk →","Continuer vers le TED Talk →","تابع إلى المحاضرة ←","TED Talk की ओर बढ़ें →"],
+missing:["Falta responder ou indicar a probabilidade de estar certo em: {0}.","Answer or confidence missing in: {0}.","Falta responder o indicar la probabilidad de acertar en: {0}.","Il manque la réponse ou la probabilité d'avoir raison pour : {0}.","تنقص الإجابة أو احتمال الصواب في: {0}.","इनमें उत्तर या सही होने की प्रायिकता बाकी है: {0}।"],
+score:["Acertou <b>{0} em {1}</b>","You got <b>{0} out of {1}</b>","Acertó <b>{0} de {1}</b>","Vous avez <b>{0} sur {1}</b>","أصبت <b>{0} من {1}</b>","आपने <b>{1} में से {0}</b> सही किए"],
+brier:["Pontuação de Brier","Brier score","Puntuación de Brier","Score de Brier","مؤشر براير","ब्रायर स्कोर"],
+brierN:["0 é perfeito; 0,25 é o que se obtém dizendo sempre 50 %","0 is perfect; 0.25 is what you get by always saying 50%","0 es perfecto; 0,25 es lo que se obtiene diciendo siempre 50 %","0 est parfait ; 0,25 est ce qu'on obtient en disant toujours 50 %","0 مثالي؛ و0.25 هو ما تحصل عليه إذا قلت دائماً 50%","0 पूर्ण है; हमेशा 50% कहने पर 0.25 मिलता है"],
+cal0:["Muito bem calibrado: a sua confiança acompanha o que sabe.","Very well calibrated: your confidence matches what you know.","Muy bien calibrado: su confianza acompaña lo que sabe.","Très bien calibré : votre confiance suit ce que vous savez.","معايرة ممتازة: ثقتك تواكب ما تعرفه.","बहुत अच्छा संतुलन: आपका आत्मविश्वास आपके ज्ञान के अनुरूप है।"],
+cal1:["Calibrado: a confiança está perto do que acerta.","Calibrated: your confidence is close to how often you are right.","Calibrado: la confianza está cerca de lo que acierta.","Calibré : la confiance est proche de ce que vous réussissez.","معايرة جيدة: ثقتك قريبة من نسبة إصابتك.","संतुलित: आत्मविश्वास आपकी सफलता के करीब है।"],
+cal2:["Melhor do que dizer sempre 50 %, mas a confiança ainda falha em algumas perguntas.","Better than always saying 50%, but your confidence still misses on some questions.","Mejor que decir siempre 50 %, pero la confianza aún falla en algunas preguntas.","Mieux que de dire toujours 50 %, mais la confiance se trompe encore sur certaines questions.","أفضل من قول 50% دائماً، لكن ثقتك ما زالت تخطئ في بعض الأسئلة.","हमेशा 50% कहने से बेहतर, पर कुछ प्रश्नों में आत्मविश्वास अभी भी चूकता है।"],
+cal3:["A confiança está desajustada: pior do que responder sempre 50 %.","Your confidence is off: worse than always saying 50%.","La confianza está desajustada: peor que responder siempre 50 %.","La confiance est mal ajustée : pire que de répondre toujours 50 %.","ثقتك غير مضبوطة: أسوأ من قول 50% دائماً.","आत्मविश्वास असंतुलित है: हमेशा 50% कहने से भी बुरा।"],
+over:["Excesso de confiança: disse, em média, {0}, mas acertou {1}.","Overconfidence: on average you said {0}, but you got {1} right.","Exceso de confianza: dijo, de media, {0}, pero acertó {1}.","Excès de confiance : vous avez dit en moyenne {0}, mais réussi {1}.","ثقة زائدة: قلت في المتوسط {0}، لكنك أصبت {1}.","अति-आत्मविश्वास: औसतन आपने {0} कहा, पर {1} सही किए।"],
+under:["Falta de confiança: acertou {1}, mas disse, em média, só {0}. Sabe mais do que pensa.","Underconfidence: you got {1} right but said only {0} on average. You know more than you think.","Falta de confianza: acertó {1}, pero dijo, de media, solo {0}. Sabe más de lo que cree.","Manque de confiance : vous avez réussi {1}, mais dit en moyenne seulement {0}. Vous en savez plus que vous ne le pensez.","ثقة ناقصة: أصبت {1}، لكنك قلت في المتوسط {0} فقط. أنت تعرف أكثر مما تظن.","कम आत्मविश्वास: आपने {1} सही किए, पर औसतन केवल {0} कहा। आप जितना सोचते हैं उससे अधिक जानते हैं।"],
+even:["A confiança média ({0}) está perto da taxa de acerto ({1}).","Your average confidence ({0}) is close to your success rate ({1}).","La confianza media ({0}) está cerca de la tasa de acierto ({1}).","La confiance moyenne ({0}) est proche du taux de réussite ({1}).","متوسط ثقتك ({0}) قريب من نسبة إصابتك ({1}).","औसत आत्मविश्वास ({0}) सफलता दर ({1}) के करीब है।"],
+whenSaid:["Quando disse…","When you said…","Cuando dijo…","Quand vous avez dit…","عندما قلت…","जब आपने कहा…"],
+hitOf:["acertou {0} de {1}","right {0} of {1}","acertó {0} de {1}","{0} sur {1} justes","أصبت {0} من {1}","{1} में से {0} सही"],
+unused:["não usou","not used","no usado","non utilisé","لم تستخدمه","उपयोग नहीं"],
+barNote:["A barra mostra quantas vezes acertou; o traço marca o que disse. Quanto mais perto, melhor calibrado.","The bar shows how often you were right; the line marks what you said. The closer, the better calibrated.","La barra muestra cuántas veces acertó; la línea marca lo que dijo. Cuanto más cerca, mejor calibrado.","La barre montre combien de fois vous avez eu raison ; le trait marque ce que vous avez dit. Plus c'est proche, mieux c'est calibré.","يبيّن الشريط عدد مرات إصابتك، ويحدد الخط ما قلته. كلما اقتربا كانت المعايرة أفضل.","पट्टी दिखाती है कि आप कितनी बार सही थे; रेखा दिखाती है आपने क्या कहा। जितना पास, उतना बेहतर संतुलन।"],
+sug:["Sugestão para o seu TED Talk: ensine a ideia em que errou. Quem explica um erro aprende-o melhor.","Suggestion for your TED Talk: teach the idea you got wrong. Explaining a mistake is the best way to learn it.","Sugerencia para su TED Talk: enseñe la idea en la que se equivocó. Quien explica un error lo aprende mejor.","Suggestion pour votre TED Talk : enseignez l'idée sur laquelle vous vous êtes trompé. Expliquer une erreur, c'est mieux l'apprendre.","اقتراح لمحاضرتك: علّم الفكرة التي أخطأت فيها. من يشرح خطأه يتعلّمه أفضل.","आपके TED Talk के लिए सुझाव: वह विचार पढ़ाएँ जिसमें आपसे गलती हुई। गलती समझाने से वह बेहतर सीखी जाती है।"],
+useSug:["Usar esta ideia →","Use this idea →","Usar esta idea →","Utiliser cette idée →","استخدم هذه الفكرة ←","यह विचार लें →"],
+allRight:["Acertou tudo. Escolha para o TED Talk a ideia que achou mais difícil de explicar.","All correct. For your TED Talk, choose the idea you found hardest to explain.","Acertó todo. Elija para el TED Talk la idea que le pareció más difícil de explicar.","Tout est juste. Pour votre TED Talk, choisissez l'idée qui vous a semblé la plus difficile à expliquer.","كل الإجابات صحيحة. اختر لمحاضرتك الفكرة التي وجدتها الأصعب في الشرح.","सब सही। अपने TED Talk के लिए वह विचार चुनें जिसे समझाना सबसे कठिन लगा।"],
+b_h:["O meu TED Talk","My TED Talk","Mi TED Talk","Mon TED Talk","محاضرتي","मेरा TED Talk"],
+b_p:["Escolha uma só ideia do módulo e explique-a como se fosse a pessoa que ensina. Escreva na língua em que pensa melhor; depois pode traduzir e ouvir noutras línguas.","Choose one idea from the module and explain it as if you were the teacher. Write in the language you think best in; then you can translate it and listen in other languages.","Elija una sola idea del módulo y explíquela como si fuera quien enseña. Escriba en el idioma en el que piensa mejor; después puede traducir y escuchar en otros idiomas.","Choisissez une seule idée du module et expliquez-la comme si vous étiez l'enseignant. Écrivez dans la langue où vous pensez le mieux ; ensuite, vous pourrez traduire et écouter dans d'autres langues.","اختر فكرة واحدة من الوحدة واشرحها كأنك المعلّم. اكتب باللغة التي تفكّر بها أفضل؛ ثم يمكنك الترجمة والاستماع بلغات أخرى.","मॉड्यूल का एक ही विचार चुनें और उसे ऐसे समझाएँ जैसे आप शिक्षक हों। उस भाषा में लिखें जिसमें आप सबसे अच्छा सोचते हैं; फिर अनुवाद करके दूसरी भाषाओं में सुन सकते हैं।"],
+idea:["A ideia central do meu talk","The central idea of my talk","La idea central de mi talk","L'idée centrale de mon talk","الفكرة المركزية لمحاضرتي","मेरे टॉक का केंद्रीय विचार"],
+pick:["— escolha uma ideia —","— choose an idea —","— elija una idea —","— choisissez une idée —","— اختر فكرة —","— एक विचार चुनें —"],
+dur:["Duração:","Length:","Duración:","Durée :","المدة:","अवधि:"],
+write:["Escrevo em","I write in","Escribo en","J'écris en","أكتب بـ","मैं इसमें लिखता हूँ"],
+words:["pal.","words","pal.","mots","كلمة","शब्द"],
+wn0:["Para {0} min, conte com cerca de {1} palavras, a {2} palavras por minuto.","For {0} min, plan about {1} words, at {2} words per minute.","Para {0} min, cuente con unas {1} palabras, a {2} palabras por minuto.","Pour {0} min, prévoyez environ {1} mots, à {2} mots par minute.","لـ{0} دقائق، خطّط لنحو {1} كلمة، بمعدل {2} كلمة في الدقيقة.","{0} मिनट के लिए लगभग {1} शब्द रखें, {2} शब्द प्रति मिनट की दर से।"],
+wnOver:["Passa do tempo: corte para cerca de {1} palavras, sem perder a ideia central.","Too long: cut to about {1} words without losing the central idea.","Se pasa del tiempo: recorte a unas {1} palabras, sin perder la idea central.","Trop long : réduisez à environ {1} mots, sans perdre l'idée centrale.","تجاوزت الوقت: اختصر إلى نحو {1} كلمة دون أن تفقد الفكرة المركزية.","समय से अधिक: केंद्रीय विचार खोए बिना लगभग {1} शब्दों तक छोटा करें।"],
+wnUnder:["Ainda tem espaço: um TED Talk de {0} min leva cerca de {1} palavras.","You still have room: a {0}-min TED Talk takes about {1} words.","Aún tiene espacio: un TED Talk de {0} min lleva unas {1} palabras.","Il reste de la place : un TED Talk de {0} min fait environ {1} mots.","ما زال لديك متّسع: محاضرة من {0} دقائق تحتاج نحو {1} كلمة.","अभी जगह है: {0} मिनट के TED Talk में लगभग {1} शब्द होते हैं।"],
+wnOk:["Bom tamanho para {0} min.","Good length for {0} min.","Buen tamaño para {0} min.","Bonne longueur pour {0} min.","طول مناسب لـ{0} دقائق.","{0} मिनट के लिए अच्छी लंबाई।"],
+readMine:["🔊 Ouvir o meu texto","🔊 Listen to my text","🔊 Escuchar mi texto","🔊 Écouter mon texte","🔊 استمع إلى نصّي","🔊 मेरा पाठ सुनें"],
+tr_h:["Tradução","Translation","Traducción","Traduction","الترجمة","अनुवाद"],
+tr_n:["Traduz o seu texto para outra língua com o serviço online MyMemory: o texto sai deste dispositivo, por isso não escreva dados pessoais. Reveja sempre a tradução, porque pode ter erros de matemática.","Translates your text into another language with the online service MyMemory: the text leaves this device, so do not write personal data. Always check the translation, as it may have maths errors.","Traduce su texto a otro idioma con el servicio en línea MyMemory: el texto sale de este dispositivo, así que no escriba datos personales. Revise siempre la traducción, porque puede tener errores de matemáticas.","Traduit votre texte dans une autre langue avec le service en ligne MyMemory : le texte quitte cet appareil, n'écrivez donc pas de données personnelles. Vérifiez toujours la traduction, elle peut contenir des erreurs de mathématiques.","يترجم نصك إلى لغة أخرى بخدمة MyMemory على الإنترنت: يغادر النص هذا الجهاز، فلا تكتب بيانات شخصية. راجع الترجمة دائماً لأنها قد تحتوي أخطاء رياضية.","ऑनलाइन सेवा MyMemory से आपके पाठ का दूसरी भाषा में अनुवाद करता है: पाठ इस उपकरण से बाहर जाता है, इसलिए निजी जानकारी न लिखें। अनुवाद हमेशा जाँचें, उसमें गणित की गलतियाँ हो सकती हैं।"],
+trTo:["Traduzir para","Translate into","Traducir al","Traduire en","ترجم إلى","इसमें अनुवाद करें"],
+trBtn:["🌐 Traduzir","🌐 Translate","🌐 Traducir","🌐 Traduire","🌐 ترجم","🌐 अनुवाद करें"],
+gtr:["Abrir no Google Tradutor ↗","Open in Google Translate ↗","Abrir en Google Traductor ↗","Ouvrir dans Google Traduction ↗","افتح في ترجمة Google ↗","Google अनुवाद में खोलें ↗"],
+trPh:["A tradução aparece aqui. Também pode colá-la ou corrigi-la.","The translation appears here. You can also paste or correct it.","La traducción aparece aquí. También puede pegarla o corregirla.","La traduction apparaît ici. Vous pouvez aussi la coller ou la corriger.","تظهر الترجمة هنا. يمكنك أيضاً لصقها أو تصحيحها.","अनुवाद यहाँ दिखेगा। आप उसे चिपका या सुधार भी सकते हैं।"],
+readTr:["🔊 Ouvir a tradução","🔊 Listen to the translation","🔊 Escuchar la traducción","🔊 Écouter la traduction","🔊 استمع إلى الترجمة","🔊 अनुवाद सुनें"],
+trSame:["Escolha uma língua diferente da língua em que escreve.","Choose a language different from the one you write in.","Elija un idioma distinto del que usa para escribir.","Choisissez une langue différente de celle dans laquelle vous écrivez.","اختر لغة مختلفة عن لغة الكتابة.","लिखने वाली भाषा से अलग भाषा चुनें।"],
+trNeed:["Escreva primeiro o seu TED Talk.","Write your TED Talk first.","Escriba primero su TED Talk.","Écrivez d'abord votre TED Talk.","اكتب محاضرتك أولاً.","पहले अपना TED Talk लिखें।"],
+trIng:["A traduzir…","Translating…","Traduciendo…","Traduction…","جارٍ الترجمة…","अनुवाद हो रहा है…"],
+trOk:["Traduzido. Reveja os números e os termos de probabilidade.","Translated. Check the numbers and the probability terms.","Traducido. Revise los números y los términos de probabilidad.","Traduit. Vérifiez les nombres et les termes de probabilités.","تمت الترجمة. راجع الأرقام ومصطلحات الاحتمال.","अनुवाद हो गया। संख्याएँ और प्रायिकता के शब्द जाँचें।"],
+trErr:["Não foi possível traduzir agora. Use o Google Tradutor e cole aqui a tradução.","Could not translate now. Use Google Translate and paste the translation here.","No se pudo traducir ahora. Use Google Traductor y pegue aquí la traducción.","Traduction impossible pour l'instant. Utilisez Google Traduction et collez la traduction ici.","تعذّرت الترجمة الآن. استخدم ترجمة Google والصق الترجمة هنا.","अभी अनुवाद नहीं हो सका। Google अनुवाद का उपयोग करें और अनुवाद यहाँ चिपकाएँ।"],
+toAssess:["← Avaliação","← Assessment","← Evaluación","← Évaluation","→ التقييم","← मूल्यांकन"],
+toRec:["Gravar e avaliar →","Record and assess →","Grabar y evaluar →","Enregistrer et évaluer →","سجّل وقيّم ←","रिकॉर्ड और मूल्यांकन →"],
+r_h:["Gravar, avaliar e entregar","Record, assess and hand in","Grabar, evaluar y entregar","Enregistrer, évaluer et remettre","سجّل وقيّم وسلّم","रिकॉर्ड करें, मूल्यांकन करें और जमा करें"],
+rec_h:["A minha gravação","My recording","Mi grabación","Mon enregistrement","تسجيلي","मेरी रिकॉर्डिंग"],
+rec_n:["Leia o seu TED Talk em voz alta e grave-o.","Read your TED Talk aloud and record it.","Lea su TED Talk en voz alta y grábelo.","Lisez votre TED Talk à voix haute et enregistrez-le.","اقرأ محاضرتك بصوت عالٍ وسجّلها.","अपना TED Talk ज़ोर से पढ़ें और रिकॉर्ड करें।"],
+rec:["● Gravar","● Record","● Grabar","● Enregistrer","● سجّل","● रिकॉर्ड"],
+stopR:["■ Parar","■ Stop","■ Parar","■ Arrêter","■ توقّف","■ रोकें"],
+upload:["Carregar gravação do telemóvel","Upload a phone recording","Subir grabación del móvil","Importer un enregistrement du téléphone","حمّل تسجيلاً من الهاتف","फ़ोन की रिकॉर्डिंग अपलोड करें"],
+micErr:["Não foi possível usar o microfone. Grave com o telemóvel e carregue o ficheiro.","The microphone could not be used. Record on your phone and upload the file.","No se pudo usar el micrófono. Grabe con el móvil y suba el archivo.","Impossible d'utiliser le micro. Enregistrez avec le téléphone et importez le fichier.","تعذّر استخدام الميكروفون. سجّل بالهاتف وحمّل الملف.","माइक्रोफ़ोन उपयोग नहीं हो सका। फ़ोन से रिकॉर्ड करें और फ़ाइल अपलोड करें।"],
+big:["Ficheiro demasiado grande (máx. 14 MB).","File too large (max 14 MB).","Archivo demasiado grande (máx. 14 MB).","Fichier trop volumineux (max. 14 Mo).","الملف كبير جداً (الحد 14 ميغابايت).","फ़ाइल बहुत बड़ी है (अधिकतम 14 MB)।"],
+recOk:["Gravação guardada nesta página.","Recording saved on this page.","Grabación guardada en esta página.","Enregistrement conservé sur cette page.","حُفظ التسجيل في هذه الصفحة.","रिकॉर्डिंग इस पेज में सहेजी गई।"],
+del:["Apagar","Delete","Borrar","Supprimer","حذف","हटाएँ"],
+rub_h:["Grelha de avaliação","Assessment grid","Rúbrica de evaluación","Grille d'évaluation","شبكة التقييم","मूल्यांकन तालिका"],
+rub_n:["A mesma grelha serve ao aluno e ao professor. Avalie-se primeiro; o professor marca depois a sua avaliação no mesmo ficheiro.","The same grid is used by student and teacher. Assess yourself first; the teacher then marks their assessment in the same file.","La misma rúbrica sirve al alumno y al profesor. Evalúese primero; el profesor marca después su evaluación en el mismo archivo.","La même grille sert à l'élève et au professeur. Évaluez-vous d'abord ; le professeur note ensuite dans le même fichier.","الشبكة نفسها للطالب والأستاذ. قيّم نفسك أولاً، ثم يضع الأستاذ تقييمه في الملف نفسه.","एक ही तालिका विद्यार्थी और शिक्षक दोनों के लिए है। पहले स्वयं मूल्यांकन करें; फिर शिक्षक उसी फ़ाइल में अपना मूल्यांकन करेंगे।"],
+who:["Quem avalia:","Who assesses:","Quién evalúa:","Qui évalue :","من يقيّم:","कौन मूल्यांकन करता है:"],
+me:["Eu (aluno)","Me (student)","Yo (alumno)","Moi (élève)","أنا (الطالب)","मैं (विद्यार्थी)"],
+prof:["Professor","Teacher","Profesor","Professeur","الأستاذ","शिक्षक"],
+sum_h:["Resumo","Summary","Resumen","Résumé","الملخص","सारांश"],
+s_ass:["Avaliação","Assessment","Evaluación","Évaluation","التقييم","मूल्यांकन"],
+s_toDo:["por corrigir","not checked yet","sin corregir","pas encore corrigé","لم يُصحَّح بعد","अभी जाँचा नहीं"],
+s_noIdea:["sem ideia escolhida","no idea chosen","sin idea elegida","aucune idée choisie","لم تُختر فكرة","कोई विचार नहीं चुना"],
+s_idea:["Ideia","Idea","Idea","Idée","الفكرة","विचार"],
+s_rec:["Gravação","Recording","Grabación","Enregistrement","التسجيل","रिकॉर्डिंग"],
+s_noRec:["ainda não gravou","not recorded yet","aún no ha grabado","pas encore enregistré","لم يُسجَّل بعد","अभी रिकॉर्ड नहीं किया"],
+s_files:["ficheiro(s)","file(s)","archivo(s)","fichier(s)","ملف","फ़ाइल"],
+s_gMe:["Grelha · eu","Grid · me","Rúbrica · yo","Grille · moi","الشبكة · أنا","तालिका · मैं"],
+s_gPr:["Grelha · professor","Grid · teacher","Rúbrica · profesor","Grille · professeur","الشبكة · الأستاذ","तालिका · शिक्षक"],
+s_self:["autoavaliação","self-assessment","autoevaluación","autoévaluation","تقييم ذاتي","स्व-मूल्यांकन"],
+s_todo:["por preencher","not filled in","sin completar","à remplir","لم تُملأ","भरना बाकी"],
+s_eq:["igual à do aluno","same as the student's","igual a la del alumno","identique à celle de l'élève","مطابق لتقييم الطالب","विद्यार्थी के समान"],
+s_diff:["diferença de {0} ponto(s)","{0} point(s) apart","diferencia de {0} punto(s)","écart de {0} point(s)","فرق {0} نقطة","{0} अंक का अंतर"],
+save_h:["Guardar e entregar","Save and hand in","Guardar y entregar","Enregistrer et remettre","احفظ وسلّم","सहेजें और जमा करें"],
+save_l1:["Escreva o seu nome.","Write your name.","Escriba su nombre.","Écrivez votre nom.","اكتب اسمك.","अपना नाम लिखें।"],
+save_l2:["Carregue em <b>Guardar</b>: descarrega um ficheiro HTML com as respostas, o texto, a tradução, a grelha e a sua voz.","Press <b>Save</b>: it downloads an HTML file with your answers, text, translation, grid and voice.","Pulse <b>Guardar</b>: descarga un archivo HTML con las respuestas, el texto, la traducción, la rúbrica y su voz.","Appuyez sur <b>Enregistrer</b> : un fichier HTML est téléchargé avec vos réponses, le texte, la traduction, la grille et votre voix.","اضغط <b>احفظ</b>: يُنزَّل ملف HTML فيه إجاباتك ونصّك والترجمة والشبكة وصوتك.","<b>सहेजें</b> दबाएँ: आपके उत्तर, पाठ, अनुवाद, तालिका और आवाज़ के साथ एक HTML फ़ाइल डाउनलोड होगी।"],
+save_l3:["<b>Entregue esse ficheiro no Google Classroom.</b>","<b>Hand in that file on Google Classroom.</b>","<b>Entregue ese archivo en Google Classroom.</b>","<b>Remettez ce fichier sur Google Classroom.</b>","<b>سلّم هذا الملف في Google Classroom.</b>","<b>वह फ़ाइल Google Classroom में जमा करें।</b>"],
+name:["O seu nome","Your name","Su nombre","Votre nom","اسمك","आपका नाम"],
+save:["⤓ Guardar","⤓ Save","⤓ Guardar","⤓ Enregistrer","⤓ احفظ","⤓ सहेजें"],
+noName:["Escreva primeiro o seu nome.","Write your name first.","Escriba primero su nombre.","Écrivez d'abord votre nom.","اكتب اسمك أولاً.","पहले अपना नाम लिखें।"],
+saved:["Ficheiro guardado: entregue-o no Google Classroom.","File saved: hand it in on Google Classroom.","Archivo guardado: entréguelo en Google Classroom.","Fichier enregistré : remettez-le sur Google Classroom.","حُفظ الملف: سلّمه في Google Classroom.","फ़ाइल सहेजी गई: इसे Google Classroom में जमा करें।"],
+toTed2:["← TED Talk","← TED Talk","← TED Talk","← TED Talk","→ المحاضرة","← TED Talk"],
+noVoice:["Este dispositivo não tem voz instalada para {0}: a leitura pode sair noutra voz. Instale-a nas definições de idioma do sistema.","This device has no voice installed for {0}: reading may use another voice. Install it in the system language settings.","Este dispositivo no tiene voz instalada para {0}: la lectura puede salir con otra voz. Instálela en los ajustes de idioma del sistema.","Cet appareil n'a pas de voix installée pour {0} : la lecture peut utiliser une autre voix. Installez-la dans les réglages de langue du système.","لا يوجد صوت مثبّت لـ{0} على هذا الجهاز: قد تُقرأ النصوص بصوت آخر. ثبّته من إعدادات اللغة في النظام.","इस उपकरण में {0} के लिए आवाज़ स्थापित नहीं है: पढ़ना किसी और आवाज़ में हो सकता है। सिस्टम की भाषा सेटिंग में इसे स्थापित करें।"],
+noTTS:["Este navegador não lê em voz alta: os textos aparecem, mas não são lidos.","This browser cannot read aloud: texts appear but are not read.","Este navegador no lee en voz alta: los textos aparecen, pero no se leen.","Ce navigateur ne lit pas à voix haute : les textes s'affichent mais ne sont pas lus.","هذا المتصفح لا يقرأ بصوت عالٍ: تظهر النصوص لكنها لا تُقرأ.","यह ब्राउज़र ज़ोर से नहीं पढ़ता: पाठ दिखते हैं पर पढ़े नहीं जाते।"]};
+/* ---------- slides de enquadramento (PASEO, Cidadania, Critérios) ---------- */
+const PZ={h:["Áreas de competências do Perfil dos Alunos","Competence areas of the Students' Profile","Áreas de competencias del Perfil de los Alumnos","Domaines de compétences du Profil des élèves","مجالات الكفايات في ملف الطلاب","विद्यार्थी प्रोफ़ाइल के दक्षता क्षेत्र"],
+ sub:["Perfil dos Alunos","Students' Profile","Perfil de los Alumnos","Profil des élèves","ملف الطلاب","विद्यार्थी प्रोफ़ाइल"],
+ it:[["Linguagens e textos","Raciocínio e resolução de problemas","Relacionamento interpessoal","Saber científico, técnico e tecnológico"],["Languages and texts","Reasoning and problem solving","Interpersonal relationships","Scientific, technical and technological knowledge"],["Lenguajes y textos","Razonamiento y resolución de problemas","Relaciones interpersonales","Saber científico, técnico y tecnológico"],["Langages et textes","Raisonnement et résolution de problèmes","Relations interpersonnelles","Savoir scientifique, technique et technologique"],["اللغات والنصوص","الاستدلال وحل المشكلات","العلاقات بين الأشخاص","المعرفة العلمية والتقنية والتكنولوجية"],["भाषाएँ और पाठ","तर्क और समस्या समाधान","पारस्परिक संबंध","वैज्ञानिक, तकनीकी और प्रौद्योगिकीय ज्ञान"]],
+ say:["Esta atividade situa-se no Perfil dos Alunos à Saída da Escolaridade Obrigatória e desenvolve quatro áreas de competências: linguagens e textos; raciocínio e resolução de problemas; relacionamento interpessoal; e saber científico, técnico e tecnológico.","This activity is part of the Students' Profile at the end of compulsory schooling and develops four competence areas: languages and texts; reasoning and problem solving; interpersonal relationships; and scientific, technical and technological knowledge.","Esta actividad se sitúa en el Perfil de los Alumnos al final de la escolaridad obligatoria y desarrolla cuatro áreas de competencias: lenguajes y textos; razonamiento y resolución de problemas; relaciones interpersonales; y saber científico, técnico y tecnológico.","Cette activité s'inscrit dans le Profil des élèves à la fin de la scolarité obligatoire et développe quatre domaines de compétences : langages et textes ; raisonnement et résolution de problèmes ; relations interpersonnelles ; et savoir scientifique, technique et technologique.","يندرج هذا النشاط ضمن ملف الطلاب عند نهاية التعليم الإلزامي، وينمّي أربعة مجالات من الكفايات: اللغات والنصوص؛ الاستدلال وحل المشكلات؛ العلاقات بين الأشخاص؛ والمعرفة العلمية والتقنية والتكنولوجية.","यह गतिविधि अनिवार्य शिक्षा के अंत में विद्यार्थी प्रोफ़ाइल का हिस्सा है और चार दक्षता क्षेत्रों का विकास करती है: भाषाएँ और पाठ; तर्क और समस्या समाधान; पारस्परिक संबंध; और वैज्ञानिक, तकनीकी और प्रौद्योगिकीय ज्ञान।"]};
+const CZ={h:["Dimensões da Educação para a Cidadania","Dimensions of Citizenship Education","Dimensiones de la Educación para la Ciudadanía","Dimensions de l'Éducation à la citoyenneté","أبعاد التربية على المواطنة","नागरिकता शिक्षा के आयाम"],
+ sub:["Dimensões","Dimensions","Dimensiones","Dimensions","الأبعاد","आयाम"],
+ it:[["Literacia financeira e empreendedorismo","Saúde","Risco e segurança rodoviária"],["Financial literacy and entrepreneurship","Health","Risk and road safety"],["Educación financiera y emprendimiento","Salud","Riesgo y seguridad vial"],["Éducation financière et entrepreneuriat","Santé","Risque et sécurité routière"],["الثقافة المالية وريادة الأعمال","الصحة","المخاطر والسلامة المرورية"],["वित्तीय साक्षरता और उद्यमिता","स्वास्थ्य","जोखिम और सड़क सुरक्षा"]],
+ say:["Na Educação para a Cidadania, a probabilidade liga-se a três dimensões: literacia financeira e empreendedorismo, para decidir com risco; saúde, para ler estudos e riscos; e risco e segurança rodoviária, para avaliar a probabilidade de um acidente.","In Citizenship Education, probability connects to three dimensions: financial literacy and entrepreneurship, to decide under risk; health, to read studies and risks; and risk and road safety, to assess the probability of an accident.","En la Educación para la Ciudadanía, la probabilidad se relaciona con tres dimensiones: educación financiera y emprendimiento, para decidir con riesgo; salud, para leer estudios y riesgos; y riesgo y seguridad vial, para evaluar la probabilidad de un accidente.","Dans l'Éducation à la citoyenneté, la probabilité rejoint trois dimensions : l'éducation financière et l'entrepreneuriat, pour décider face au risque ; la santé, pour lire des études et des risques ; et le risque et la sécurité routière, pour évaluer la probabilité d'un accident.","في التربية على المواطنة، يرتبط الاحتمال بثلاثة أبعاد: الثقافة المالية وريادة الأعمال، لاتخاذ القرار في ظل المخاطر؛ والصحة، لقراءة الدراسات والمخاطر؛ والمخاطر والسلامة المرورية، لتقدير احتمال وقوع حادث.","नागरिकता शिक्षा में प्रायिकता तीन आयामों से जुड़ती है: वित्तीय साक्षरता और उद्यमिता, जोखिम में निर्णय लेने के लिए; स्वास्थ्य, अध्ययनों और जोखिमों को पढ़ने के लिए; और जोखिम और सड़क सुरक्षा, किसी दुर्घटना की प्रायिकता का आकलन करने के लिए।"]};
+const AZ={h:["Critérios de avaliação da escola","School assessment criteria","Criterios de evaluación de la escuela","Critères d'évaluation de l'école","معايير التقييم في المدرسة","विद्यालय के मूल्यांकन मानदंड"],
+ it:[[["Conhecimentos","Aplica o que aprendeu a situações novas"],["Comunicação","Explica, argumenta e analisa dados"],["Participação","Cumpre prazos, respeita e coopera com os outros"]],
+  [["Knowledge","Applies what was learned to new situations"],["Communication","Explains, argues and analyses data"],["Participation","Meets deadlines, respects and cooperates with others"]],
+  [["Conocimientos","Aplica lo aprendido a situaciones nuevas"],["Comunicación","Explica, argumenta y analiza datos"],["Participación","Cumple plazos, respeta y coopera con los demás"]],
+  [["Connaissances","Applique ce qui a été appris à des situations nouvelles"],["Communication","Explique, argumente et analyse des données"],["Participation","Respecte les délais, respecte et coopère avec les autres"]],
+  [["المعارف","يطبّق ما تعلّمه على مواقف جديدة"],["التواصل","يشرح ويحاجج ويحلّل البيانات"],["المشاركة","يلتزم بالمواعيد ويحترم الآخرين ويتعاون معهم"]],
+  [["ज्ञान","सीखे हुए को नई स्थितियों में लागू करता है"],["संप्रेषण","समझाता है, तर्क देता है और आँकड़ों का विश्लेषण करता है"],["भागीदारी","समय-सीमा का पालन करता है, सम्मान करता है और दूसरों के साथ सहयोग करता है"]]],
+ say:["Os critérios de avaliação da escola são três: conhecimentos, com 40%; comunicação, com 30%; e participação, com 30%. O seu TED Talk mostra os três.","The school's assessment criteria are three: knowledge, 40%; communication, 30%; and participation, 30%. Your TED Talk shows all three.","Los criterios de evaluación de la escuela son tres: conocimientos, 40%; comunicación, 30%; y participación, 30%. Su TED Talk muestra los tres.","Les critères d'évaluation de l'école sont trois : connaissances, 40 % ; communication, 30 % ; et participation, 30 %. Votre TED Talk montre les trois.","معايير التقييم في المدرسة ثلاثة: المعارف 40%، والتواصل 30%، والمشاركة 30%. ومحاضرتك تُظهر الثلاثة.","विद्यालय के मूल्यांकन मानदंड तीन हैं: ज्ञान, 40%; संप्रेषण, 30%; और भागीदारी, 30%। आपका TED Talk तीनों को दिखाता है।"]};
+const DZ={h:["O seu TED Talk: ensinar para aprender","Your TED Talk: teach to learn","Su TED Talk: enseñar para aprender","Votre TED Talk : enseigner pour apprendre","محاضرتك: علّم لتتعلّم","आपका TED Talk: सीखने के लिए पढ़ाएँ"]};
+
+/* ---------- estado ---------- */
+const S={lang:'pt',src:'pt',j:0,ans:Array(10).fill(null),cf:Array(10).fill(null),done:false,topic:-1,dur:3,parts:['','','','',''],tr:'',trL:'',rub:{eu:Array(5).fill(0),pr:Array(5).fill(0)},mode:'eu',recs:{}};
+const lg=(c=S.lang)=>L.find(l=>l.c===c),dirA=c=>lg(c).rtl?'rtl':'ltr';
+const t=(k,...a)=>U[k][LI[S.lang]].replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const X=o=>o[LI[S.lang]];
+const dec=(s,c=S.lang)=>['en','hi','ar'].includes(c)?s.replace(/(\d),(\d)/g,'$1.$2'):s;
+const G=c=>TT[c].g;
+const nw=s=>(s.trim().match(/\S+/g)||[]).length,WPM=130;
+const flagSvg=c=>`<svg viewBox="0 0 60 40" aria-hidden="true">${FL[c]}</svg>`;
+/* ---------- voz ---------- */
+const SP={tok:0,iv:0,rate:1};
+function voz(c){const l=lg(c),v=speechSynthesis.getVoices();return v.find(x=>x.lang.replace('_','-').toLowerCase()===l.v.toLowerCase())||v.find(x=>x.lang.toLowerCase().startsWith(c))||null}
+function falado(s,c){const w=SAY[c];let r=s.replace(/(\d+)\/(\d+)/g,`$1 ${w.f} $2`).replace(/ × /g,` ${w.x} `).replace(/ − /g,` ${w.m} `).replace(/ = /g,` ${w.e} `).replace(/ \+ /g,` ${w.p} `).replace(/Ā/g,w.b);return c==='pt'?r.replace(/\bTED\b/g,'Ted').replace(/\bPASEO\b/g,'Paseo'):r}
+function wrap(el){if(!el.querySelector('w'))el.innerHTML=el.textContent.split(/(\s+)/).map(p=>!p||/^\s+$/.test(p)?p:`<w>${esc(p)}</w>`).join('');return [...el.querySelectorAll('w')]}
+function stopSay(){SP.tok++;clearInterval(SP.iv);try{speechSynthesis.cancel()}catch(e){}$$('.spk.on').forEach(b=>b.classList.remove('on'));$$('w.c,w.d').forEach(w=>w.className='');idle(true);if(S1.on){S1.on=false;$('#pp').textContent=t('listen')}}
+function say1(el,c,my,onW){return new Promise(res=>{const W=wrap(el);if(!W.length)return res();const txt=W.map(w=>w.textContent).join(' '),ch=W.map(w=>w.textContent.length+1),tot=ch.reduce((a,b)=>a+b,0),dur=Math.max(1200,tot*70/SP.rate);
+ let last=-1,st=false,bd=false,fin=false;
+ const hl=i=>{if(my!==SP.tok)return;if(i!==last){last=i;onW&&onW(i)}W.forEach((w,n)=>w.className=n<i?'d':n===i?'c':'')};
+ const done=()=>{if(fin)return;fin=true;clearInterval(SP.iv);W.forEach(w=>w.className='');setTimeout(res,my===SP.tok?250:0)};
+ const go=()=>{const t0=Date.now();clearInterval(SP.iv);SP.iv=setInterval(()=>{if(bd)return;const e=(Date.now()-t0)/dur*tot;let a=0,i=0;while(i<ch.length&&a+ch[i]<e){a+=ch[i];i++}hl(Math.min(i,ch.length-1))},60)};
+ if(!('speechSynthesis' in window)){go();setTimeout(done,dur);return}
+ const src=falado(txt,c),u=new SpeechSynthesisUtterance(src);u.lang=lg(c).v;const v=voz(c);if(v)u.voice=v;u.rate=SP.rate;
+ u.onstart=()=>{st=true;hl(0);go()};u.onend=done;u.onerror=e=>{if(e.error==='interrupted'||e.error==='canceled')return done();go();setTimeout(done,dur)};
+ u.onboundary=e=>{if(e.name&&e.name!=='word')return;bd=true;const r=e.charIndex/src.length*txt.length;let a=0,i=0;while(i<ch.length&&a+ch[i]<=r){a+=ch[i];i++}hl(Math.min(i,ch.length-1))};
+ speechSynthesis.speak(u);setTimeout(()=>{if(my===SP.tok&&!st&&!fin){speechSynthesis.cancel();go();setTimeout(done,dur)}},2500)})}
+async function sayAll(els,c,btn){const was=btn&&btn.classList.contains('on');stopSay();if(was)return;const my=SP.tok;btn&&btn.classList.add('on');
+ for(const el of els){if(my!==SP.tok)return;await say1(el,c,my)}if(my===SP.tok)btn&&btn.classList.remove('on')}
+function vozInfo(){if(!('speechSynthesis' in window)){$('#vozMsg').textContent=t('noTTS');return}const v=speechSynthesis.getVoices();if(!v.length)return;$('#vozMsg').textContent=voz(S.lang)?'':t('noVoice',lg().n)}
+/* ---------- roleta de idiomas ---------- */
+function drawWheel(){let s='';const n=L.length,col=['#f2b84b','#fff8e6'];
+ L.forEach((l,i)=>{const a=(-90+360/n*i)*Math.PI/180,b=a+2*Math.PI/n,m=(a+b)/2,P=(t,r)=>`${(200+r*Math.cos(t)).toFixed(1)} ${(200+r*Math.sin(t)).toFixed(1)}`,fx=200+112*Math.cos(m),fy=200+112*Math.sin(m);
+  s+=`<g class="sec" data-c="${l.c}" tabindex="0" role="button" aria-label="${l.n}"><path d="M200 200 L${P(a,185)} A185 185 0 0 1 ${P(b,185)}Z" fill="${col[i%2]}" fill-opacity=".92" stroke="#12152a" stroke-width="3"/>
+  <svg x="${fx-30}" y="${fy-32}" width="60" height="40" viewBox="0 0 60 40">${FL[l.c]}</svg><text x="${fx}" y="${fy+28}" text-anchor="middle" font-size="16" font-weight="800" fill="#14286e" font-family="Bricolage Grotesque,system-ui,sans-serif" ${l.rtl?'direction="rtl"':''}>${l.n.split(' · ')[0]}</text></g>`});
+ $('#wheel').innerHTML=`<circle cx="200" cy="200" r="194" fill="#12152a"/><g id="wg" class="in">${s}</g><circle cx="200" cy="200" r="30" fill="#14286e" stroke="#f2b84b" stroke-width="4"/><text x="200" y="210" text-anchor="middle" font-size="26">🌐</text><path d="M200 22 l-13 -20 h26z" fill="#ef6f50"/>`;
+ $$('.sec').forEach(g=>{g.onclick=()=>choose(g.dataset.c);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g.dataset.c)}}});
+ $('#rl').innerHTML=L.map(l=>`<button data-c="${l.c}" lang="${l.c}">${l.n}</button>`).join('');$$('#rl button').forEach(b=>b.onclick=()=>choose(b.dataset.c))}
+let rot=0,busy=false;
+function choose(c){if(busy)return;busy=true;const i=L.findIndex(l=>l.c===c),g=$('#wg');g.classList.remove('in');const cur=rot%360;rot+=720+((360-(i*60+30)-cur)%360+360)%360;g.style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{S.lang=c;if(!S.srcSet)S.src=c;applyLang();$('#roul').classList.add('out');setTimeout(()=>{$('#roul').hidden=true;$('#roul').classList.remove('out');busy=false;step(1);S.j=0;play1()},500)},RM?50:1700)}
+function openWheel(){stopSay();$('#roul').hidden=false;busy=false}
+$('#bLang').onclick=openWheel;
+/* ---------- 1 · slides ---------- */
+const PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]},FT=[[1,'translateZ(22px)','#e5484d'],[2,'rotateY(90deg) translateZ(22px)','#3b82c4'],[6,'rotateY(180deg) translateZ(22px)','#e5484d'],[5,'rotateY(-90deg) translateZ(22px)','#3b82c4'],[3,'rotateX(90deg) translateZ(22px)','#e5484d'],[4,'rotateX(-90deg) translateZ(22px)','#3b82c4']];
+$('#cube').innerHTML=FT.map(f=>`<div class="f" style="transform:${f[1]};background:${f[2]}">${Array.from({length:9},(_,i)=>PIP[f[0]].includes(i)?'<i></i>':'<span></span>').join('')}</div>`).join('');
+let RR=[-20,30,0];
+function idle(b){const c=$('#cube');if(!c)return;if(b){c.style.transform='';c.classList.add('idle')}else c.classList.remove('idle')}
+function roll(){idle(false);const s=()=>(Math.random()<.5?-1:1)*90*(1+Math.floor(Math.random()*2));RR=[RR[0]+s(),RR[1]+s(),0];$('#cube').style.transform=`rotateX(${RR[0]}deg) rotateY(${RR[1]}deg)`}
+/* diagrama em anel: nós no sentido dos ponteiros a partir do topo */
+function ring(nodes,hi,big,small){const n=nodes.length,R=140,pos=nodes.map((x,i)=>{const a=(-90+360/n*i)*Math.PI/180;return [200+R*Math.cos(a),200+R*Math.sin(a)]});
+ return `<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="${R}" fill="none" stroke="#c9cfe8" stroke-width="3"/>`+
+ nodes.map((x,i)=>hi.includes(x)?`<line class="pop" x1="200" y1="200" x2="${pos[i][0]}" y2="${pos[i][1]}" stroke="#f2b84b" stroke-opacity=".6" stroke-width="2.5" style="animation-delay:${.6+hi.indexOf(x)*.3}s"/>`:'').join('')+
+ `<circle cx="200" cy="200" r="74" fill="#f6f1e7" fill-opacity=".85"/><text x="200" y="${small?206:212}" text-anchor="middle" font-size="${big.length>8?38:46}" fill="#14286e" font-weight="800">${esc(big)}</text>`+(small?`<text x="200" y="236" text-anchor="middle" font-size="15" fill="#4a5a9a">${esc(small)}</text>`:'')+
+ nodes.map((x,i)=>{const h=hi.includes(x),r=h?36:26;return `<g class="pop" style="animation-delay:${h?.6+hi.indexOf(x)*.3:i*.05}s"><circle cx="${pos[i][0]}" cy="${pos[i][1]}" r="${r}" fill="${h?'#f2b84b':'#e4e8f7'}" stroke="${h?'#14286e':'#c9cfe8'}" stroke-width="${h?4:2.5}"/><text x="${pos[i][0]}" y="${pos[i][1]+(h?7:5)}" text-anchor="middle" font-size="${h?(x.length>2?17:22):(x.length>2?13:15)}" fill="${h?'#14286e':'#6272ad'}">${x}</text></g>`}).join('')+`</svg>`}
+const items=(codes,txt)=>`<div>${codes.map((c,i)=>`<div class="itm" style="animation-delay:${.2+i*.25}s"><b>${c}</b><span>${esc(txt[i])}</span></div>`).join('')}</div>`;
+const SL=[
+{tag:()=>t('tagP'),h:()=>X(PZ.h),say:()=>X(PZ.say),vis:()=>`<div class="two">${items(['A','C','E','I'],X(PZ.it))}${ring(['F','G','H','I','J','A','B','C','D','E'],['A','C','E','I'],'PASEO',X(PZ.sub))}</div>`},
+{tag:()=>t('tagC'),h:()=>X(CZ.h),say:()=>X(CZ.say),vis:()=>`<div class="two">${items(['LFE','SAU','RSR'],X(CZ.it))}${ring(['DH','DIP','DS','LFE','SAU','RSR','MED','PDC'],['LFE','SAU','RSR'],t('tagC'),X(CZ.sub))}</div>`},
+{tag:()=>t('tagA'),h:()=>X(AZ.h),say:()=>X(AZ.say),vis:()=>{const it=X(AZ.it),P=[40,30,30],K=['#2a6691','#8a6ca8','#2fa194'];return `<div><div class="bars">${it.map((x,i)=>`<div><b style="color:${K[i]}">${P[i]}%</b><i style="height:${P[i]*4.6}px;background:${K[i]};animation-delay:${.2+i*.3}s"></i></div>`).join('')}</div><div class="blab">${it.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div></div>`}},
+...C.pt.map((_,k)=>({tag:()=>t('tagD'),h:()=>X(DZ.h),say:()=>C[S.lang][k],vis:()=>`<div class="dk"><svg viewBox="0 0 400 280" aria-hidden="true">${SC1[k]()}</svg></div>`}))];
+const sT=(x,y,t,c='#f6f1e7',s=15,d=0,a='middle',k='pop')=>`<text class="${k}" x="${x}" y="${y}" fill="${c}" font-size="${s}" text-anchor="${a}" style="animation-delay:${d}s">${t}</text>`;
+const sR=(x,y,w,h,f,d=0,r=8,x2='')=>`<rect class="pop" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" style="animation-delay:${d}s" ${x2}/>`;
+const tedBox=(x,y,s=1,d=0)=>sR(x,y,120*s,60*s,'#e62b1e',d,8)+sT(x+60*s,y+43*s,'TED','#fff',40*s,d+.1);
+function wheel10(){let s='';for(let i=0;i<10;i++){const a=(-90+36*i)*Math.PI/180,b=a+Math.PI/5,m=(a+b)/2,P=(t,r)=>`${200+r*Math.cos(t)} ${128+r*Math.sin(t)}`;
+ s+=`<path d="M200 128 L${P(a,100)} A100 100 0 0 1 ${P(b,100)}Z" fill="${i%2?'#9a86d6':'#f2b84b'}" fill-opacity="${i%2?.6:.95}" stroke="#12152a" stroke-width="3"/><text x="${200+70*Math.cos(m)}" y="${133+70*Math.sin(m)}" text-anchor="middle" font-size="15" fill="${i%2?'#fff':'#1d2236'}">${i+1}</text>`}
+ return `<g class="spin">${s}</g><circle cx="200" cy="128" r="16" fill="#12152a"/><path d="M200 18 l-9 -16 h18z" fill="#ef6f50"/>`+sT(200,262,'1 → TED','#f2b84b',18,3)}
+const SC1=[
+()=>sT(120,200,'?','#f2b84b',170,0,'middle','pop qp')+sT(215,140,'→','#9b9fb8',50,.6)+tedBox(250,98,1,1)+sT(310,235,'!','#4fb3bf',60,1.6),
+()=>Array.from({length:10},(_,i)=>{const x=60+(i%5)*70,y=i<5?95:185;return `<circle class="pop" cx="${x}" cy="${y}" r="27" fill="${i%3?'#262b55':'#4fb3bf'}" stroke="#f2b84b" stroke-width="2" style="animation-delay:${i*.15}s"/>`+sT(x,y+7,i+1,'#f6f1e7',20,i*.15+.05)}).join('')+sT(200,262,'? ? ?','#9b9fb8',16,1.8),
+()=>`<line x1="40" y1="130" x2="360" y2="130" stroke="#9b9fb8" stroke-width="3"/>`+[0,25,50,75,100].map((p,i)=>`<line x1="${40+p*3.2}" y1="120" x2="${40+p*3.2}" y2="140" stroke="#9b9fb8" stroke-width="2"/>`+sT(40+p*3.2,170,p+' %','#f6f1e7',15,i*.15)).join('')+`<circle class="mv" cx="280" cy="130" r="14" fill="#f2b84b"/>`+sT(280,95,'75 %','#f2b84b',26,1.8)+sT(200,235,'✓ ?','#4fb3bf',24,2.2),
+()=>`<line x1="50" y1="240" x2="370" y2="240" stroke="#4a5080"/><line x1="50" y1="240" x2="50" y2="30" stroke="#4a5080"/><line x1="50" y1="240" x2="370" y2="30" stroke="#4fb3bf" stroke-dasharray="6 6" stroke-width="2"/>`+[[25,30],[50,45],[75,70],[100,100],[75,90],[50,60]].map((p,i)=>`<circle class="pop" cx="${50+p[0]*3.2}" cy="${240-p[1]*2.1}" r="9" fill="${Math.abs(p[0]-p[1])<12?'#f2b84b':'#ef6f50'}" style="animation-delay:${.4+i*.25}s"/>`).join('')+sT(370,262,'%','#9b9fb8',14,0,'end')+sT(40,30,'✓','#9b9fb8',16,0,'end')+sT(300,64,'✓ = %','#4fb3bf',16,2),
+wheel10,
+()=>L.map((l,i)=>{const x=30+(i%3)*120,y=i<3?40:150;return `<g class="pop" style="animation-delay:${i*.2}s"><svg x="${x}" y="${y}" width="96" height="64" viewBox="0 0 60 40">${FL[l.c]}</svg>${l.c===S.lang?`<rect x="${x-5}" y="${y-5}" width="106" height="74" rx="8" fill="none" stroke="#f2b84b" stroke-width="4"/>`:''}</g>`+sT(x+48,y+90,l.c.toUpperCase(),'#f6f1e7',14,i*.2+.1)}).join('')+sT(200,272,'🔊','#f2b84b',22,1.6),
+()=>`<circle class="qp" cx="70" cy="70" r="22" fill="#e5484d" style="transform-box:fill-box;transform-origin:center"/>`+sT(105,78,'REC','#f6f1e7',22,0,'start')+Array.from({length:5},(_,r)=>Array.from({length:4},(_,c)=>sR(150+c*58,40+r*42,52,34,[2,3,3,2,3][r]===c?'#4fb3bf':'#262b55',.3+r*.25+(([2,3,3,2,3][r]===c)?.4:0),6)).join('')).join('')+sT(70,200,'5 × 4','#9b9fb8',16,1)+sT(70,240,'/ 20','#f2b84b',24,2),
+()=>tedBox(40,90,1,0)+sT(215,145,'→','#9b9fb8',40,.5)+sT(310,170,'×2','#f2b84b',96,1,'middle','pop qp')];
+
+const S1={on:false,shown:''};
+function show1(){const c=S.lang,sl=SL[S.j],d=$('#sub');d.dir=dirA(c);d.lang=c;d.textContent=sl.say();
+ if(S1.shown!==S.j+c){S1.shown=S.j+c;$('#vis').innerHTML=sl.vis();$('#vis').dir=dirA(c);$('#vis').lang=c}
+ $('#sh').textContent=`${S.j+1} / ${SL.length} · ${sl.tag()}`;$('#sth').textContent=sl.h();$('#sth').dir=dirA(c);
+ if(!$('#bar1').children.length){$('#bar1').innerHTML=SL.map((_,i)=>`<button data-i="${i}" aria-label="${i+1}"></button>`).join('');$$('#bar1 button').forEach(b=>b.onclick=()=>chap1(+b.dataset.i))}
+ $$('#bar1 button').forEach((b,i)=>b.className=i<S.j?'d':i===S.j?'c':'')}
+async function play1(){stopSay();S1.on=true;$('#pp').textContent=t('pause');const my=SP.tok;
+ while(S1.on&&my===SP.tok){show1();await say1($('#sub'),S.lang,my,()=>roll());if(!S1.on||my!==SP.tok)return;
+  if(S.j<SL.length-1)S.j++;else{S1.on=false;$('#pp').textContent=t('listen');idle(true);return}}}
+function chap1(i){const w=S1.on;stopSay();S.j=Math.max(0,Math.min(SL.length-1,i));show1();if(w)play1()}
+$('#pp').onclick=()=>S1.on?stopSay():play1();
+$('#prev').onclick=()=>chap1(S.j-1);$('#nxt').onclick=()=>chap1(S.j+1);
+/* ---------- 2 · avaliação ---------- */
+const opts=(q,c)=>Array.isArray(q.o)?q.o.map(x=>dec(x,c)):q.o[c];
+function renderQuiz(){const c=S.lang,d=dirA(c);
+ $('#quiz').innerHTML=Q.map((q,i)=>{const o=opts(q,c);return `<div class="card q" id="q${i}"><div class="qh"><b>${i+1}</b><button class="spk" data-q="${i}">🔊</button></div>
+ <p class="qt">${esc(q.t[c])}</p><div class="ops">${o.map((x,k)=>`<button class="op ${S.ans[i]===k?'sel':''} ${S.done?(k===q.a?'ok':S.ans[i]===k?'ko':''):''}" data-i="${i}" data-k="${k}" ${S.done?'disabled':''}><b>${'ABCD'[k]}</b> · <span>${esc(x)}</span></button>`).join('')}</div>
+ <div class="cf"><span>${CF[c]}</span>${[25,50,75,100].map(p=>`<button data-i="${i}" data-p="${p}" class="${S.cf[i]===p?'sel':''}" ${S.done?'disabled':''}>${p} %</button>`).join('')}</div>
+ ${S.done?`<div class="fb"><b>${S.ans[i]===q.a?'✓':'✗'}</b><span class="ex">${esc(dec(q.e[c],c))}</span> <button class="spk" data-e="${i}">🔊</button></div>`:''}</div>`}).join('');
+ $$('.op').forEach(b=>b.onclick=()=>{S.ans[+b.dataset.i]=+b.dataset.k;renderQuiz();$('#qmsg').textContent=''});
+ $$('.cf button[data-p]').forEach(b=>b.onclick=()=>{S.cf[+b.dataset.i]=+b.dataset.p;renderQuiz();$('#qmsg').textContent=''});
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const q=$('#q'+b.dataset.q);sayAll([q.querySelector('.qt'),...q.querySelectorAll('.op span')],S.lang,b)});
+ $$('[data-e]').forEach(b=>b.onclick=()=>sayAll([$('#q'+b.dataset.e+' .ex')],S.lang,b));
+ renderRes()}
+$('#corr').onclick=()=>{const f=Q.map((_,i)=>S.ans[i]===null||S.cf[i]===null?i+1:0).filter(Boolean);
+ if(f.length){$('#qmsg').textContent=t('missing',f.join(', '));return}S.done=true;renderQuiz();$('#res').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#rq').onclick=()=>{if(S.done&&!confirmar())return;S.ans.fill(null);S.cf.fill(null);S.done=false;renderQuiz()};
+function confirmar(){const b=$('#rq');if(b.dataset.c){delete b.dataset.c;b.textContent=t('reset');return true}b.dataset.c=1;b.textContent=t('resetc');setTimeout(()=>{delete b.dataset.c;b.textContent=t('reset')},4000);return false}
+function stats(){const y=Q.map((q,i)=>S.ans[i]===q.a?1:0),p=S.cf.map(x=>(x||0)/100),n=y.reduce((a,b)=>a+b,0);
+ const brier=p.reduce((a,v,i)=>a+(v-y[i])**2,0)/Q.length,mc=p.reduce((a,b)=>a+b,0)/Q.length;
+ const bins=[25,50,75,100].map(c=>{const ix=S.cf.map((x,i)=>x===c?i:-1).filter(i=>i>=0);return {c,n:ix.length,h:ix.filter(i=>y[i]).length}});return {y,n,brier,mc,bins}}
+const pc=x=>Math.round(x*100)+' %',f2=x=>dec(x.toFixed(2).replace('.',','));
+function renderRes(){if(!S.done){$('#res').innerHTML='';return}const s=stats(),acc=s.n/Q.length,gap=s.mc-acc;
+ const cal=t(s.brier<.1?'cal0':s.brier<.2?'cal1':s.brier<.25?'cal2':'cal3');
+ const dr=gap>.1?t('over',pc(s.mc),pc(acc)):gap<-.1?t('under',pc(s.mc),pc(acc)):t('even',pc(s.mc),pc(acc));
+ const wrong=Q.map((q,i)=>S.ans[i]!==q.a?q.g:-1).filter(g=>g>=0),sug=wrong.length?wrong[0]:-1;
+ $('#res').innerHTML=`<div class="big">${t('score',s.n,Q.length)}</div>
+ <p>${t('brier')}: <b>${f2(s.brier)}</b> <span class="n">(${t('brierN')})</span><br>${cal}<br>${dr}</p>
+ <h3>${t('whenSaid')}</h3>${s.bins.map(b=>`<div class="row"><b>${b.c} %</b><div class="bt"><i class="${b.n&&Math.abs(b.h/b.n-b.c/100)>.25?'x':''}" style="width:${b.n?Math.round(100*b.h/b.n):0}%"></i><s style="inset-inline-start:calc(${b.c}% - 2px)"></s></div><span class="n">${b.n?t('hitOf',b.h,b.n):t('unused')}</span></div>`).join('')}
+ <p class="n">${t('barNote')}</p>
+ ${sug>=0?`<div class="fb">${t('sug')} <button class="pp" id="useSug">${t('useSug')}</button></div>`:`<div class="fb">${t('allRight')}</div>`}`;
+ const u=$('#useSug');if(u)u.onclick=()=>{S.topic=sug;step(3);renderBuilder()}}
+/* ---------- 3 · TED Talk ---------- */
+function renderBuilder(){const c=S.lang;
+ $('#topic').innerHTML=`<option value="-1">${t('pick')}</option>`+G(c).map((g,i)=>`<option value="${i}" ${S.topic===i?'selected':''}>${i+1}. ${esc(g)}</option>`).join('');
+ $('#topicRd').textContent=S.topic>=0?G(c)[S.topic]:'';
+ $('#dur').innerHTML=[1,3,5].map(m=>`<button data-m="${m}" class="${S.dur===m?'on':''}">${m} min</button>`).join('');
+ $$('#dur button').forEach(b=>b.onclick=()=>{S.dur=+b.dataset.m;renderBuilder()});
+ $('#srcL').innerHTML=L.map(l=>`<option value="${l.c}" ${S.src===l.c?'selected':''}>${l.n}</option>`).join('');
+ if(!S.trL||S.trL===S.src)S.trL=L.find(l=>l.c!==S.src).c;
+ $('#trL').innerHTML=L.filter(l=>l.c!==S.src).map(l=>`<option value="${l.c}" ${S.trL===l.c?'selected':''}>${l.n}</option>`).join('');
+ const s=S.src;
+ $('#parts').innerHTML=B[s].map((p,i)=>`<div class="part" lang="${s}" dir="${dirA(s)}"><label for="p${i}">${i+1}. ${esc(p[0])}</label><span class="n">${esc(p[1])}</span><textarea id="p${i}" lang="${s}" dir="${dirA(s)}">${esc(S.parts[i])}</textarea></div>`).join('');
+ $$('#parts textarea').forEach((x,i)=>x.oninput=()=>{S.parts[i]=x.value;count()});
+ $('#tr').value=S.tr;$('#tr').lang=S.trL;$('#tr').dir=dirA(S.trL);
+ gLink();count()}
+$('#topic').onchange=e=>{S.topic=+e.target.value;renderBuilder()};
+$('#topicSpk').onclick=e=>S.topic>=0&&sayAll([$('#topicRd')],S.lang,e.currentTarget);
+$('#srcL').onchange=e=>{S.src=e.target.value;S.srcSet=1;renderBuilder()};
+$('#trL').onchange=e=>{S.trL=e.target.value;renderBuilder()};
+const myText=()=>S.parts.map(x=>x.trim()).filter(Boolean).join('\n\n');
+function count(){const n=nw(myText()),cap=S.dur*WPM,p=Math.min(100,Math.round(100*n/cap)),m=n/WPM;
+ $('#wc').textContent=n+' '+t('words');$('#wbar').style.width=p+'%';$('#wbar').className=n>cap*1.1?'x':'';
+ $('#wtx').textContent=`≈ ${Math.floor(m)} min ${String(Math.round((m%1)*60)).padStart(2,'0')} s`;
+ $('#wnote').textContent=n===0?t('wn0',S.dur,cap,WPM):n>cap*1.1?t('wnOver',S.dur,cap):n<cap*.6?t('wnUnder',S.dur,cap):t('wnOk',S.dur);gLink()}
+function gLink(){$('#gtr').href=`https://translate.google.com/?sl=${S.src}&tl=${S.trL}&text=${encodeURIComponent(myText().slice(0,4500))}&op=translate`}
+function toRd(el,txt,c){el.lang=c;el.dir=dirA(c);el.innerHTML=txt.split(/\n\s*\n|\n/).filter(x=>x.trim()).map(p=>`<p>${esc(p)}</p>`).join('');return [...el.querySelectorAll('p')]}
+$('#readMine').onclick=e=>{const x=myText();if(!x){$('#mineRd').textContent='';return}sayAll(toRd($('#mineRd'),x,S.src),S.src,e.currentTarget)};
+$('#readTr').onclick=e=>{const x=$('#tr').value.trim();if(!x)return;sayAll(toRd($('#trRd'),x,S.trL),S.trL,e.currentTarget)};
+$('#tr').oninput=e=>{S.tr=e.target.value};
+function chunks(x){const out=[];x.split(/\n\s*\n/).forEach((par,pi)=>{let cur='';(par.match(/[^.!?।؟]+[.!?।؟]*\s*/g)||[par]).forEach(s=>{if((cur+s).length>450){if(cur)out.push([pi,cur]);cur=s}else cur+=s});if(cur.trim())out.push([pi,cur])});return out}
+$('#trBtn').onclick=async()=>{const x=myText();if(!x){$('#trMsg').textContent=t('trNeed');return}
+ const c=S.trL,b=$('#trBtn');b.disabled=true;$('#trMsg').textContent=t('trIng');const res=[];
+ try{for(const [pi,q] of chunks(x)){const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q.trim())}&langpair=${S.src}|${c}`);const j=await r.json();
+   if(+j.responseStatus!==200)throw new Error(j.responseDetails||'erro');(res[pi]=res[pi]||[]).push(j.responseData.translatedText)}
+  S.tr=res.filter(Boolean).map(a=>a.join(' ')).join('\n\n');$('#tr').value=S.tr;$('#tr').lang=c;$('#tr').dir=dirA(c);$('#trMsg').textContent=t('trOk')}
+ catch(e){$('#trMsg').textContent=t('trErr')}
+ b.disabled=false};
+/* ---------- 4 · gravação, grelha, resumo, entrega ---------- */
+let mr,chk=[],tmr,t0;
+async function gravar(){try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st,{audioBitsPerSecond:32000});chk=[];mr.ondataavailable=e=>chk.push(e.data);
+ mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());guardaBlob(new Blob(chk,{type:mr.mimeType||'audio/webm'}),Math.round((Date.now()-t0)/1000))};mr.start();t0=Date.now();$('#rb').parentNode.classList.add('rg');$('#rb').disabled=true;$('#sb').disabled=false;
+ tmr=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$('#tm').textContent=mmss(s)},500)}
+ catch(e){$('#rmsg').textContent=t('micErr')}}
+$('#rb').onclick=gravar;$('#sb').onclick=()=>{clearInterval(tmr);mr.stop();$('#rb').parentNode.classList.remove('rg');$('#rb').disabled=false;$('#sb').disabled=true};
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>14e6){$('#rmsg').textContent=t('big');return}guardaBlob(f,0)};
+function guardaBlob(b,d){const r=new FileReader();r.onload=()=>{S.recs[Date.now()]={d,data:r.result,l:lg().n};$('#rmsg').textContent=t('recOk');recsView();renderSum()};r.readAsDataURL(b)}
+const mmss=d=>Math.floor(d/60)+':'+String(d%60).padStart(2,'0');
+function recsView(){$('#recs').innerHTML=Object.entries(S.recs).map(([k,r])=>`<div class="rs"><b>${r.l}${r.d?' · '+mmss(r.d):''}</b><audio controls src="${r.data}"></audio><button data-del="${k}">${t('del')}</button></div>`).join('');
+ $$('[data-del]').forEach(b=>b.onclick=()=>{delete S.recs[b.dataset.del];recsView();renderSum()})}
+function renderRub(){const c=S.lang;$('#mEu').classList.toggle('on',S.mode==='eu');$('#mPr').classList.toggle('on',S.mode==='pr');
+ $('#rub').innerHTML=R[c].map((r,i)=>`<tr><td><b class="rn">${esc(r[0])}</b><br><span class="n rd2">${esc(r[1])}</span></td>${LV[c].map((v,k)=>`<td><button data-r="${i}" data-v="${k+1}" class="${S.rub[S.mode][i]===k+1?'sel':''} ${S.mode==='eu'&&S.rub.pr[i]===k+1||S.mode==='pr'&&S.rub.eu[i]===k+1?'pf':''}">${k+1} · ${esc(v)}</button></td>`).join('')}</tr>`).join('');
+ $$('[data-r]').forEach(b=>b.onclick=()=>{S.rub[S.mode][+b.dataset.r]=+b.dataset.v;renderRub();renderSum()})}
+$('#mEu').onclick=()=>{S.mode='eu';renderRub()};$('#mPr').onclick=()=>{S.mode='pr';renderRub()};
+$('#rbSpk').onclick=e=>sayAll($$('#rub .rn, #rub .rd2'),S.lang,e.currentTarget);
+function renderSum(){const s=S.done?stats():null,tot=a=>a.every(x=>x)?a.reduce((x,y)=>x+y,0):null,eu=tot(S.rub.eu),pr=tot(S.rub.pr),n=nw(myText()),rc=Object.values(S.recs);
+ $('#sum').innerHTML=`<div>${t('s_ass')}<b>${s?s.n+' / 10':'—'}</b>${s?t('brier')+' '+f2(s.brier):t('s_toDo')}</div>
+ <div>TED Talk<b>${n} ${t('words')}</b>${S.topic>=0?t('s_idea')+' '+(S.topic+1)+' · '+S.dur+' min':t('s_noIdea')}</div>
+ <div>${t('s_rec')}<b>${rc.length?mmss(rc.reduce((a,r)=>a+(r.d||0),0)):'—'}</b>${rc.length?rc.length+' '+t('s_files'):t('s_noRec')}</div>
+ <div>${t('s_gMe')}<b>${eu??'—'}${eu?' / 20':''}</b>${eu?t('s_self'):t('s_todo')}</div>
+ <div>${t('s_gPr')}<b>${pr??'—'}${pr?' / 20':''}</b>${eu&&pr?(eu===pr?t('s_eq'):t('s_diff',Math.abs(eu-pr))):t('s_todo')}</div>`}
+$('#sv').onclick=()=>{const nome=$('#nome').value.trim();if(!nome){$('#svmsg').textContent=t('noName');return}stopSay();
+ const c=document.documentElement.cloneNode(true);c.querySelector('#dados').textContent=JSON.stringify({nome,...S,mode:'eu'}).replace(/</g,'\\u003c');
+ ['#recs','#quiz','#res','#parts','#topic','#srcL','#trL','#rub','#sum','#sub','#vis','#mineRd','#trRd','#topicRd','#dur','#wheel','#rl','#bar1','#nav'].forEach(q=>{const e=c.querySelector(q);if(e)e.innerHTML=''});c.querySelector('#tr').textContent='';c.querySelector('#roul').hidden=false;c.querySelector('#roul').className='';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}));a.download='Avaliacao_TED_Probabilidade_'+nome.replace(/[^\p{L}\p{N}]+/gu,'_')+'.html';a.click();
+ $('#svmsg').textContent=t('saved')};
+/* ---------- língua da página ---------- */
+function applyLang(){const c=S.lang;document.documentElement.lang=lg().v;$('#main').dir=dirA(c);
+ $$('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$$('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));$$('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+ $('#bLang').innerHTML=flagSvg(c)+c.toUpperCase();$('#pp').textContent=S1.on?t('pause'):t('listen');
+ $('#nav').innerHTML=['nav1','nav2','nav3','nav4'].map((k,i)=>`<button data-s="${i+1}" class="${cur===i+1?'on':''}">${t(k)}</button>`).join('');$$('#nav button').forEach(b=>b.onclick=()=>step(+b.dataset.s));
+ S1.shown='';show1();renderQuiz();renderBuilder();renderRub();renderSum();recsView();vozInfo()}
+/* ---------- navegação ---------- */
+let cur=1;
+function step(n){stopSay();cur=n;$$('.st').forEach((e,i)=>e.hidden=i+1!==n);$$('#nav button').forEach((b,i)=>b.classList.toggle('on',i+1===n));if(n===4)renderSum();scrollTo(0,0)}
+$$('[data-go]').forEach(b=>b.onclick=()=>step(+b.dataset.go));
+try{const d=JSON.parse($('#dados').textContent||'null');if(d){const{nome,...r}=d;Object.assign(S,r);S.j=0;$('#nome').value=nome||''}}catch(e){}
+try{speechSynthesis.onvoiceschanged=vozInfo}catch(e){}
+drawWheel();applyLang();step(1);
+</script></main></body></html>
