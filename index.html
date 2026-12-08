@@ -91,6 +91,28 @@ table.rb button.pf{outline:3px solid var(--c2);outline-offset:1px}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.sum div{background:var(--paper);color:#14286e;border-radius:14px;padding:12px}.sum b{display:block;font:400 1.9rem/1.1 'Instrument Serif',Georgia,serif;color:#ef6f50}
 ol{padding-inline-start:1.2em;color:var(--mut)}ol b{color:var(--ink)}
 [dir=rtl]{text-align:right}
+.viz{margin:10px 0 12px;border:1.5px solid var(--ln);border-radius:16px;background:var(--card);padding:10px 12px}
+.viz svg{width:100%;height:auto;display:block;direction:ltr;max-height:260px}.viz svg text{font-family:'Bricolage Grotesque',system-ui,sans-serif;fill:var(--ink)}
+.viz .t1{font-size:17px;font-weight:700}.viz .t2{font-size:13px;font-weight:600}.viz .t3{font-size:11px;fill:var(--mut)!important}.viz .hd{font-size:10px;fill:var(--mut)!important}
+.viz .vhint,.viz .vctl{display:none}.viz.open .vhint{display:flex;gap:8px;align-items:center;margin:8px 0 4px;font-weight:600;color:var(--c2)}
+.viz.open .vctl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.viz .vctl button{font-size:14px;padding:6px 12px}.viz .vctl button.sel{background:var(--ink);color:var(--bg)}
+.viz .vfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}.viz .vbtn{font-size:14px;padding:6px 14px;border-color:var(--c3)}.viz .vlock{display:none;color:var(--mut)}.viz.locked .vlock{display:inline}.viz.locked .vbtn{opacity:.45}
+.viz.open .vsec,.viz.open .cl,.viz.open .lf,.viz.open #vz_ci{cursor:pointer}
+.viz .tilt{perspective:700px}.viz .tilt svg{transform:rotateX(14deg);transform-origin:50% 80%}
+.viz .vidle{animation:vzs 26s linear infinite;transform-box:view-box}.viz.open .vidle{animation:none}@keyframes vzs{to{transform:rotate(360deg)}}
+.viz .exg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:620px){.viz .exg{grid-template-columns:repeat(2,1fr)}}
+.viz .ex1{border:1.5px solid var(--ln);border-radius:12px;padding:8px;text-align:center;transition:.3s}.viz .ex1 .ico{font-size:34px;animation:vzb 2.4s ease-in-out infinite}.viz .ex1:nth-child(2) .ico{animation-delay:.3s}.viz .ex1:nth-child(3) .ico{animation-delay:.6s}.viz .ex1:nth-child(4) .ico{animation-delay:.9s}
+@keyframes vzb{50%{transform:translateY(-5px) rotate(-6deg)}}.viz .ex1 .lb{font-size:12px;color:var(--mut);min-height:30px}.viz .ex1 .vrs{font-size:18px;letter-spacing:2px;margin-top:4px;word-break:break-all}.viz .ex1.hl{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 12%,transparent)}
+.viz .dd{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}@media(max-width:620px){.viz .dd{grid-template-columns:1fr}}
+.viz .vdice{display:flex;min-width:150px;gap:22px;padding:14px;perspective:500px;justify-content:center}.viz .cube3{position:relative;width:46px;height:46px;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(35deg);transition:transform .9s cubic-bezier(.2,.9,.3,1.1)}
+.viz .cube3{flex:none}.viz .cube3 i{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;place-items:center;background:#fffdf7;border:2px solid #14286e;border-radius:9px;box-shadow:inset 0 0 8px rgba(20,40,110,.18)}.viz .cube3 b{width:8px;height:8px;border-radius:50%;background:#14286e}.viz .cube3 i.f0 b,.viz .cube3 i.f1 b{background:#ef6f50}
+.viz .f0{transform:translateZ(23px)}.viz .f1{transform:rotateY(180deg) translateZ(23px)}.viz .f2{transform:rotateY(90deg) translateZ(23px)}.viz .f3{transform:rotateY(-90deg) translateZ(23px)}.viz .f4{transform:rotateX(90deg) translateZ(23px)}.viz .f5{transform:rotateX(-90deg) translateZ(23px)}
+.viz .grid{max-width:230px;margin:auto}.viz .cl rect{fill:var(--paper);stroke:var(--ln)}.viz .cl text{font-size:11px;font-weight:600}.viz .cl.mk rect{fill:var(--c1)}.viz .cl.now rect{stroke:var(--c2);stroke-width:3}.viz .vst{font-weight:600;line-height:1.7;font-size:14px}
+.viz .pin{transform-box:fill-box}.viz .jmp{animation:vzj .6s ease}@keyframes vzj{40%{translate:0 -14px}}
+.viz .lf rect{fill:var(--paper);stroke:var(--ln)}.viz .lf.mk rect{fill:var(--c1);stroke:var(--ink)}
+.viz .ball{transition:translate .7s cubic-bezier(.2,.9,.3,1.2)}.viz .ball.up{translate:130px -60px}.viz .ball.up2{translate:150px -60px}
+.viz .vdot.pop{animation:vzp .6s ease}@keyframes vzp{50%{r:10px}}.viz .rng{width:100%;accent-color:var(--c2)}
+@media(prefers-reduced-motion:reduce){.viz *{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="roul" role="dialog" aria-label="Escolha a sua língua">
  <h2 id="rtit"><span lang="pt">Escolha a sua língua</span><span lang="en">Choose your language</span><span lang="es">Elija su idioma</span><span lang="fr">Choisissez votre langue</span><span lang="ar" dir="rtl">اختر لغتك</span><span lang="hi">अपनी भाषा चुनें</span></h2>
@@ -451,12 +473,169 @@ function chap1(i){const w=S1.on;stopSay();S.j=Math.max(0,Math.min(SL.length-1,i)
 $('#pp').onclick=()=>S1.on?stopSay():play1();
 $('#prev').onclick=()=>chap1(S.j-1);$('#nxt').onclick=()=>chap1(S.j+1);
 /* ---------- 2 · avaliação ---------- */
+/* ---------- ilustrações interativas por pergunta ---------- */
+const VL={
+exp:["Explorar para encontrar a solução","Explore to find the solution","Explorar para encontrar la solución","Explorer pour trouver la solution","استكشف لتجد الحل","हल खोजने के लिए खोजबीन करें"],
+lock:["Escolha primeiro uma resposta; depois pode explorar a animação.","Choose an answer first; then you can explore the animation.","Elija primero una respuesta; después puede explorar la animación.","Choisissez d'abord une réponse ; ensuite vous pourrez explorer l'animation.","اختر إجابة أولًا، ثم يمكنك استكشاف الرسم المتحرك.","पहले एक उत्तर चुनें; फिर आप एनीमेशन की खोजबीन कर सकते हैं।"],
+close:["Fechar exploração","Close exploration","Cerrar exploración","Fermer l'exploration","إغلاق الاستكشاف","खोजबीन बंद करें"],
+spin:["Rodar","Spin","Girar","Tourner","أدِر","घुमाएँ"],
+roll:["Lançar","Roll","Lanzar","Lancer","ارمِ","फेंकें"],
+draw:["Tirar duas","Draw two","Sacar dos","Tirer deux","اسحب اثنتين","दो निकालें"],
+rep:["Repetir","Repeat","Repetir","Répéter","كرّر","दोहराएँ"],
+reset:["Recomeçar","Reset","Reiniciar","Recommencer","إعادة","फिर से"],
+pick:["Escolher ao acaso","Pick at random","Elegir al azar","Choisir au hasard","اختر عشوائيًا","यादृच्छिक चुनें"],
+tries:["ensaios","trials","ensayos","essais","محاولات","प्रयास"],
+freq:["freq. relativa","relative freq.","frec. relativa","fréq. relative","التكرار النسبي","सापेक्ष आवृत्ति"],
+marked:["marcados","marked","marcados","marqués","محدّدة","चिह्नित"],
+total:["total","total","total","total","المجموع","कुल"],
+team:["coletivo","team","de equipo","collectif","جماعي","टीम"],
+aqua:["aquático","water","acuático","aquatique","مائي","जलीय"],
+base:["base","base","base","base","القاعدة","आधार"],
+side:["lado","side","lado","côté","الجانب","बगल"],
+both:["as duas pretas","both black","ambas negras","les deux noires","كلتاهما سوداء","दोनों काली"],
+atl:["pelo menos um","at least one","al menos uno","au moins un","واحدة على الأقل","कम से कम एक"],
+only:["só Instagram conta","only Instagram counts","solo cuenta Instagram","seul Instagram compte","إنستغرام فقط","केवल इंस्टाग्राम"],
+var:["varia!","varies!","¡varía!","varie !","يتغيّر!","बदलता है!"],
+same:["igual","same","igual","pareil","ثابت","समान"]};
+const VH=[
+["Toque nos setores dos desportos coletivos e rode a roleta muitas vezes.","Tap the team-sport sectors and spin the wheel many times.","Toque los sectores de deportes de equipo y gire la ruleta muchas veces.","Touchez les secteurs des sports collectifs et faites tourner la roue plusieurs fois.","المس قطاعات الرياضات الجماعية وأدر العجلة مرات عديدة.","टीम खेलों वाले खंडों को छुएँ और चक्र को कई बार घुमाएँ।"],
+["Repita cada experiência. Qual dá resultados diferentes?","Repeat each experiment. Which one gives different results?","Repita cada experimento. ¿Cuál da resultados diferentes?","Répétez chaque expérience. Laquelle donne des résultats différents ?","كرّر كل تجربة. أيّها تعطي نتائج مختلفة؟","हर प्रयोग को दोहराएँ। कौन-सा अलग-अलग परिणाम देता है?"],
+["Ligue e desligue cada acontecimento. Há setores comuns? Juntos cobrem a roleta toda?","Switch each event on and off. Do they share sectors? Together, do they cover the whole wheel?","Active y desactive cada suceso. ¿Comparten sectores? ¿Juntos cubren toda la ruleta?","Activez et désactivez chaque événement. Ont-ils des secteurs communs ? Ensemble, couvrent-ils toute la roue ?","شغّل كل حدث وأطفئه. هل يشتركان في قطاعات؟ هل يغطيان معًا العجلة كلها؟","हर घटना को चालू-बंद करें। क्या उनमें साझा खंड हैं? क्या दोनों मिलकर पूरा चक्र ढकते हैं?"],
+["Toque nas casas cuja soma é 5, 6, 7 ou 8 e conte-as. Depois lance os dados.","Tap the cells whose sum is 5, 6, 7 or 8 and count them. Then roll the dice.","Toque las casillas cuya suma es 5, 6, 7 u 8 y cuéntelas. Después lance los dados.","Touchez les cases dont la somme vaut 5, 6, 7 ou 8 et comptez-les. Puis lancez les dés.","المس الخانات التي مجموعها 5 أو 6 أو 7 أو 8 وعدّها. ثم ارمِ النردين.","उन खानों को छुएँ जिनका योग 5, 6, 7 या 8 है और उन्हें गिनें। फिर पासे फेंकें।"],
+["Lance o pionés 10, 100 e 1000 vezes. Onde estabiliza a frequência relativa?","Throw the pin 10, 100 and 1000 times. Where does the relative frequency settle?","Lance la chincheta 10, 100 y 1000 veces. ¿Dónde se estabiliza la frecuencia relativa?","Lancez la punaise 10, 100 et 1000 fois. Où se stabilise la fréquence relative ?","ارمِ الدبوس 10 و100 و1000 مرة. أين يستقر التكرار النسبي؟","पिन को 10, 100 और 1000 बार फेंकें। सापेक्ष आवृत्ति कहाँ स्थिर होती है?"],
+["Arraste o cursor até P(A) = 0,35 e leia a parte que falta.","Drag the slider to P(A) = 0.35 and read the missing part.","Arrastre el cursor hasta P(A) = 0,35 y lea la parte que falta.","Faites glisser le curseur jusqu'à P(A) = 0,35 et lisez la partie manquante.","اسحب المؤشر حتى P(A) = 0.35 واقرأ الجزء المتبقي.","स्लाइडर को P(A) = 0.35 तक खींचें और बचा हुआ भाग पढ़ें।"],
+["Arraste o cursor da interseção até o total dar 27 alunos.","Drag the overlap slider until the total is 27 students.","Arrastre el cursor de la intersección hasta que el total sea 27 alumnos.","Faites glisser le curseur de l'intersection jusqu'à obtenir 27 élèves au total.","اسحب مؤشر التقاطع حتى يصبح المجموع 27 طالبًا.","प्रतिच्छेद वाले स्लाइडर को तब तक खींचें जब तक कुल 27 विद्यार्थी न हो जाएँ।"],
+["Toque no círculo do Instagram: só esses alunos contam. Depois escolha alunos ao acaso.","Tap the Instagram circle: only those students count. Then pick students at random.","Toque el círculo de Instagram: solo cuentan esos alumnos. Después elija alumnos al azar.","Touchez le cercle Instagram : seuls ces élèves comptent. Puis choisissez des élèves au hasard.","المس دائرة إنستغرام: هؤلاء الطلاب فقط يُحسبون. ثم اختر طلابًا عشوائيًا.","इंस्टाग्राम वाले वृत्त को छुएँ: केवल वही विद्यार्थी गिने जाते हैं। फिर यादृच्छिक रूप से विद्यार्थी चुनें।"],
+["Toque nos ramos onde há pelo menos um cesto e some as probabilidades.","Tap the branches with at least one basket and add the probabilities.","Toque las ramas con al menos un acierto y sume las probabilidades.","Touchez les branches avec au moins un panier et additionnez les probabilités.","المس الفروع التي فيها رمية ناجحة واحدة على الأقل واجمع الاحتمالات.","उन शाखाओं को छुएँ जिनमें कम से कम एक सफल थ्रो है और प्रायिकताएँ जोड़ें।"],
+["Tire duas bolas do saco, sem reposição, muitas vezes. Veja a árvore.","Draw two balls from the bag, without replacement, many times. Look at the tree.","Saque dos bolas de la bolsa, sin reposición, muchas veces. Observe el árbol.","Tirez deux boules du sac, sans remise, plusieurs fois. Regardez l'arbre.","اسحب كرتين من الكيس دون إرجاع مرات عديدة. لاحظ الشجرة.","थैले से बिना वापस रखे दो गेंदें कई बार निकालें। वृक्ष आरेख देखें।"]];
+const vl=(k,c)=>VL[k][LI[c]];
+const fx=(x,c,d=2)=>dec(x.toFixed(d).replace('.',','),c);
+const rnd=n=>Math.floor(Math.random()*n);
+const ARC=(cx,cy,r,a0,a1)=>{const p=a=>[(cx+r*Math.cos(a)).toFixed(1),(cy+r*Math.sin(a)).toFixed(1)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${cx},${cy}L${x0},${y0}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1},${y1}Z`};
+const VPIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const SPT=['⚽','🏀','🏓','🏐','🏊','🏃'],TEAM=[0,1,3],AQUA=[4];
+function wheelSVG(id){let s='';for(let i=0;i<6;i++){const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180,am=(a0+a1)/2;
+ s+=`<g class="vsec" data-s="${i}"><path d="${ARC(0,0,80,a0,a1)}" style="fill:${i%2?'var(--paper)':'var(--card)'};stroke:var(--ink);stroke-width:2"/><text x="${(52*Math.cos(am)).toFixed(1)}" y="${(52*Math.sin(am)+8).toFixed(1)}" text-anchor="middle" font-size="24">${SPT[i]}</text></g>`}
+ return `<g id="${id}">${s}<circle r="9" style="fill:var(--ink)"/></g>`}
+const VZ=[
+/* 1 · roleta */
+c=>({html:`<div class="tilt"><svg viewBox="0 0 330 190"><g transform="translate(100,98)"><g class="vidle">${wheelSVG('vz_w')}</g></g><path d="M100,6 l-9,-0 9,18 9,-18z" style="fill:var(--c2)"/>
+ <text x="200" y="50" class="t1" id="vz_m"></text><text x="200" y="90" class="t1" id="vz_n"></text><text x="200" y="130" class="t1" id="vz_f"></text></svg></div>`,
+ ctl:`<button data-a="spin">🎡 ${vl('spin',c)}</button><button data-a="spin10">🎡 ×10</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){let rot=0,n=0,h=0;const mk=new Set(),w=r.querySelector('#vz_w');
+  const up=()=>{r.querySelector('#vz_m').textContent=`${vl('marked',c)}: ${mk.size}/6`;r.querySelector('#vz_n').textContent=`${vl('tries',c)}: ${n}`;r.querySelector('#vz_f').textContent=n?`⚽🏀🏐 ${h}/${n} = ${fx(h/n,c)}`:'';
+   r.querySelectorAll('.vsec path').forEach((p,i)=>p.style.fill=mk.has(i)?'var(--c1)':(i%2?'var(--paper)':'var(--card)'))};
+  r.querySelectorAll('.vsec').forEach(g=>g.onclick=()=>{if(!r.open)return;const i=+g.dataset.s;mk.has(i)?mk.delete(i):mk.add(i);up()});
+  const spin=k=>{let last;for(let j=0;j<k;j++){last=rnd(6);n++;if(TEAM.includes(last))h++}const cur=((rot%360)+360)%360,tg=((-(last*60+30))%360+360)%360;rot+=720+((tg-cur)%360+360)%360;
+   w.style.transition='transform 1.6s cubic-bezier(.2,.8,.2,1)';w.style.transform=`rotate(${rot}deg)`;setTimeout(up,k>1?50:1600)};
+  r.act={spin:()=>spin(1),spin10:()=>spin(10),reset:()=>{n=h=0;mk.clear();up()}};up()}}),
+/* 2 · experiências */
+(c,q)=>({html:`<div class="exg">${['🫖','⚾','🍫','🧮'].map((e,i)=>`<div class="ex1" data-x="${i}"><div class="ico">${e}</div><div class="lb">${esc(opts(q,c)[i])}</div><div class="vrs">· · ·</div></div>`).join('')}</div>`,
+ ctl:`<button data-a="rep">🔁 ${vl('rep',c)} ×5</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){const out=[()=>'100°',()=>'⬇',()=>['🍫','🍬','🍒','🥜','🍓'][rnd(5)],()=>'4'];
+  r.act={rep:()=>r.querySelectorAll('.ex1').forEach((d,i)=>{const v=Array.from({length:5},out[i]);d.querySelector('.vrs').textContent=v.join(' ');const dif=new Set(v).size>1;d.classList.toggle('hl',dif);d.querySelector('.vrs').title=dif?vl('var',c):vl('same',c)}),
+   reset:()=>r.querySelectorAll('.ex1').forEach(d=>{d.querySelector('.vrs').textContent='· · ·';d.classList.remove('hl')})}}}),
+/* 3 · acontecimentos */
+c=>({html:`<svg viewBox="0 0 330 190"><g transform="translate(100,95)">${wheelSVG('vz_w')}</g><text x="200" y="70" class="t1" id="vz_i"></text><text x="200" y="110" class="t1" id="vz_u"></text><text x="200" y="150" class="t2" id="vz_k"></text></svg>`,
+ ctl:`<button data-a="A" class="tg">🏊 A · ${vl('aqua',c)}</button><button data-a="B" class="tg">⚽🏀🏐 B · ${vl('team',c)}</button>`,
+ init(r){let A=false,B=false;const up=()=>{r.querySelectorAll('.vsec path').forEach((p,i)=>{const a=A&&AQUA.includes(i),b=B&&TEAM.includes(i);p.style.fill=a?'var(--c2)':b?'var(--c3)':(i%2?'var(--paper)':'var(--card)')});
+  r.querySelector('#vz_i').textContent=A&&B?'A ∩ B = ∅':'';r.querySelector('#vz_u').textContent=A&&B?'A ∪ B = 4/6 ≠ Ω':'';r.querySelector('#vz_k').textContent=A&&B?'🏓 🏃 ∉ A ∪ B':'';
+  r.querySelectorAll('.tg').forEach(b=>b.classList.toggle('sel',b.dataset.a==='A'?A:B))};
+  r.act={A:()=>{A=!A;up()},B:()=>{B=!B;up()}};up()}}),
+/* 4 · dois dados */
+c=>{let g='';for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)g+=`<g class="cl" data-a="${a}" data-b="${b}"><rect x="${20+b*24}" y="${a*24-14}" width="22" height="22" rx="4"/><text x="${31+b*24}" y="${a*24+2}" text-anchor="middle">${a+b}</text></g>`;
+ for(let k=1;k<=6;k++)g+=`<text x="${31+k*24}" y="-2" text-anchor="middle" class="hd">${k}</text><text x="26" y="${k*24+2}" text-anchor="middle" class="hd">${k}</text>`;
+ return {html:`<div class="dd"><div class="vdice"><div class="cube3" id="vz_d1">${[1,6,3,4,2,5].map((v,i)=>`<i class="f${i}">${VPIP[v].map(k=>`<b style="grid-area:${1+Math.floor(k/3)}/${1+k%3}"></b>`).join('')}</i>`).join('')}</div><div class="cube3" id="vz_d2">${[1,6,3,4,2,5].map((v,i)=>`<i class="f${i}">${VPIP[v].map(k=>`<b style="grid-area:${1+Math.floor(k/3)}/${1+k%3}"></b>`).join('')}</i>`).join('')}</div></div>
+ <svg viewBox="0 -14 200 172" class="grid">${g}</svg><div class="vst"><div id="vz_m"></div><div id="vz_n"></div><div id="vz_f"></div></div></div>`,
+ ctl:`<button data-a="roll">🎲 ${vl('roll',c)}</button><button data-a="roll50">🎲 ×50</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){let n=0,h=0;const mk=new Set(),R={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};let sp=0;
+  const up=()=>{r.querySelector('#vz_m').textContent=`${vl('marked',c)}: ${mk.size}/36`;r.querySelector('#vz_n').textContent=`${vl('tries',c)}: ${n}`;r.querySelector('#vz_f').textContent=n?`5–8: ${h}/${n} = ${fx(h/n,c)}`:'';
+   r.querySelectorAll('.cl').forEach(e=>e.classList.toggle('mk',mk.has(e.dataset.a+e.dataset.b)))};
+  r.querySelectorAll('.cl').forEach(e=>e.onclick=()=>{if(!r.open)return;const k=e.dataset.a+e.dataset.b;mk.has(k)?mk.delete(k):mk.add(k);up()});
+  const roll=k=>{let a,b;for(let j=0;j<k;j++){a=1+rnd(6);b=1+rnd(6);n++;if(a+b>=5&&a+b<=8)h++}sp+=720;
+   [[a,'#vz_d1'],[b,'#vz_d2']].forEach(([v,id])=>{const[x,y]=R[v];r.querySelector(id).style.transform=`rotateX(-18deg) rotateY(24deg) rotateX(${x-sp}deg) rotateY(${y+sp}deg)`});
+   r.querySelectorAll('.cl').forEach(e=>e.classList.toggle('now',+e.dataset.a===a&&+e.dataset.b===b));setTimeout(up,900)};
+  r.act={roll:()=>roll(1),roll50:()=>roll(50),reset:()=>{n=h=0;mk.clear();r.querySelectorAll('.cl').forEach(e=>e.classList.remove('now'));up()}};up()}}},
+/* 5 · pionés */
+c=>({html:`<svg viewBox="0 0 330 200"><defs><linearGradient id="vz_pg" x1="0" x2="1"><stop offset="0" stop-color="#f7d27a"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs>
+ <g transform="translate(45,62)"><g class="pin"><ellipse cx="0" cy="22" rx="26" ry="8" fill="url(#vz_pg)"/><rect x="-3" y="-18" width="6" height="38" rx="2" style="fill:var(--mut)"/></g><text x="0" y="50" text-anchor="middle" class="t2">${vl('base',c)}</text></g>
+ <g transform="translate(45,140)"><g class="pin"><g transform="rotate(-70)"><ellipse cx="0" cy="12" rx="22" ry="7" fill="url(#vz_pg)"/><rect x="-3" y="-24" width="6" height="34" rx="2" style="fill:var(--mut)"/></g></g><text x="0" y="40" text-anchor="middle" class="t2">${vl('side',c)}</text></g>
+ <g transform="translate(95,10)"><rect width="225" height="140" rx="8" style="fill:var(--paper);stroke:var(--ln)"/><line x1="0" x2="225" y1="70" y2="70" style="stroke:var(--ln);stroke-dasharray:4 4"/><text x="4" y="66" class="t3">0,5</text>
+ <polyline id="vz_pl" fill="none" style="stroke:var(--c2);stroke-width:2.5"/></g><text x="100" y="168" class="t2" id="vz_n"></text><text x="320" y="192" text-anchor="end" class="t1" id="vz_f"></text></svg>`,
+ ctl:`<button data-a="t10">📌 +10</button><button data-a="t100">📌 +100</button><button data-a="t1000">📌 +1000</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){let n=0,h=0,H=[];const up=()=>{r.querySelector('#vz_n').textContent=`${vl('tries',c)}: ${n}`;r.querySelector('#vz_f').textContent=n?`${vl('freq',c)} (${vl('base',c)}) = ${fx(h/n,c,3)}`:'';
+   const m=H.length,st=Math.max(1,Math.ceil(m/300));let p='';for(let i=0;i<m;i+=st)p+=`${(i/(Math.max(m-1,1))*225).toFixed(1)},${(140-H[i]*140).toFixed(1)} `;if(m)p+=`225,${(140-H[m-1]*140).toFixed(1)}`;r.querySelector('#vz_pl').setAttribute('points',p)};
+  const go=k=>{for(let j=0;j<k;j++){n++;if(Math.random()<.62)h++;H.push(h/n)}r.querySelectorAll('.pin').forEach(p=>{p.classList.remove('jmp');void p.getBBox();p.classList.add('jmp')});up()};
+  r.act={t10:()=>go(10),t100:()=>go(100),t1000:()=>go(1000),reset:()=>{n=h=0;H=[];up()}};up()}}),
+/* 6 · contrário */
+c=>({html:`<svg viewBox="0 0 330 170"><g transform="translate(85,85)"><circle r="70" style="fill:var(--c3)"/><path id="vz_pa" style="fill:var(--c2)"/></g>
+ <text x="180" y="60" class="t1" style="fill:var(--c2)" id="vz_a"></text><text x="180" y="100" class="t1" style="fill:var(--c3)" id="vz_b"></text><text x="180" y="140" class="t2" id="vz_s"></text></svg><input type="range" min="0" max="100" value="35" class="rng" disabled>`,
+ ctl:'',init(r){const s=r.querySelector('.rng');const up=()=>{const x=s.value/100;r.querySelector('#vz_pa').setAttribute('d',x>=1?ARC(0,0,70,-Math.PI/2,1.5*Math.PI-.0001):ARC(0,0,70,-Math.PI/2,-Math.PI/2+x*2*Math.PI));
+  r.querySelector('#vz_a').textContent=`P(A) = ${fx(x,c)}`;r.querySelector('#vz_b').textContent=`P(Ā) = ${r.open?fx(1-x,c):'?'}`;r.querySelector('#vz_s').textContent=r.open?`${fx(x,c)} + ${fx(1-x,c)} = 1`:''};
+  s.oninput=up;r.onopen=o=>{s.disabled=!o;up()};up()}}),
+/* 7 · Venn */
+c=>({html:`<svg viewBox="0 0 330 180"><rect x="5" y="5" width="320" height="150" rx="10" style="fill:var(--paper);stroke:var(--ln)"/><text x="16" y="24" class="t2">Ω</text>
+ <circle cx="125" cy="80" r="62" style="fill:var(--c2);fill-opacity:.3;stroke:var(--c2);stroke-width:2"/><circle id="vz_cw" cx="205" cy="80" r="62" style="fill:var(--c3);fill-opacity:.3;stroke:var(--c3);stroke-width:2"/>
+ <text x="85" y="30" class="t2">📷 22</text><text x="225" y="30" class="t2">💬 15</text><text x="95" y="88" class="t1" id="vz_r1"></text><text x="165" y="88" text-anchor="middle" class="t1" id="vz_r2"></text><text x="225" y="88" class="t1" id="vz_r3"></text><text x="300" y="145" text-anchor="end" class="t1">2</text>
+ <text x="165" y="175" text-anchor="middle" class="t1" id="vz_tt"></text></svg><input type="range" min="0" max="15" value="0" class="rng" disabled>`,
+ ctl:'',init(r){const s=r.querySelector('.rng');const up=()=>{const x=+s.value,o=r.open;r.querySelector('#vz_r1').textContent=o?22-x:'';r.querySelector('#vz_r2').textContent=o?x:'?';r.querySelector('#vz_r3').textContent=o?15-x:'';
+  const T=22+15-x+2,e=r.querySelector('#vz_tt');e.textContent=o?`${vl('total',c)} = ${22-x} + ${x} + ${15-x} + 2 = ${T} ${T===27?'✓':''}`:`${vl('total',c)} = 27`;e.style.fill=o&&T===27?'var(--ok)':'var(--ink)'};
+  s.oninput=up;r.onopen=o=>{s.disabled=!o;up()};up()}}),
+/* 8 · condicionada */
+c=>{const P=[];const put=(cx,cy,R,k,t)=>{for(let i=0;i<k;i++){const a=i*2.399,d=R*Math.sqrt((i+.5)/k);P.push({x:cx+d*Math.cos(a),y:cy+d*Math.sin(a),t})}};
+ put(95,85,38,10,'I');put(165,85,26,12,'IW');put(238,85,22,3,'W');P.push({x:300,y:30,t:''},{x:300,y:145,t:''});
+ return {html:`<svg viewBox="0 0 330 192"><rect x="5" y="5" width="320" height="160" rx="10" style="fill:var(--paper);stroke:var(--ln)"/><circle id="vz_ci" cx="130" cy="85" r="72" style="fill:var(--c2);fill-opacity:.18;stroke:var(--c2);stroke-width:2;cursor:pointer"/><circle cx="200" cy="85" r="62" style="fill:var(--c3);fill-opacity:.18;stroke:var(--c3);stroke-width:2;pointer-events:none"/>
+ <text x="40" y="26" class="t2">📷</text><text x="250" y="26" class="t2">💬</text>${P.map((p,i)=>`<circle class="vdot" data-i="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" style="pointer-events:none"/>`).join('')}<text x="165" y="186" text-anchor="middle" class="t2" id="vz_f"></text></svg>`,
+ ctl:`<button data-a="pick">🎯 ${vl('pick',c)}</button><button data-a="pick50">🎯 ×50</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){let C=false,n=0,h=0;const ds=r.querySelectorAll('.vdot');
+  const up=()=>{ds.forEach((d,i)=>{const t=P[i].t;d.style.fill=t==='IW'?'var(--ink)':t?'var(--mut)':'var(--c1)';d.style.opacity=C&&!t.includes('I')?.15:1});
+   r.querySelector('#vz_f').textContent=(C?`📷 → 📷💬: 12/22 · ${vl('only',c)}`:'')+(n?` · ${h}/${n} = ${fx(h/n,c)}`:'')};
+  r.querySelector('#vz_ci').onclick=()=>{if(!r.open)return;C=!C;n=h=0;up()};
+  const pick=k=>{const pool=P.map((p,i)=>i).filter(i=>!C||P[i].t.includes('I'));let j;for(let m=0;m<k;m++){j=pool[rnd(pool.length)];n++;if(P[j].t.includes('W'))h++}up();ds[j].classList.remove('pop');void ds[j].getBBox();ds[j].classList.add('pop')};
+  r.act={pick:()=>pick(1),pick50:()=>pick(50),reset:()=>{n=h=0;C=false;up()}};up()}}},
+/* 9 · árvore */
+c=>{const L=[['✓✓',.64],['✓✗',.16],['✗✓',.16],['✗✗',.04]];
+ return {html:`<svg viewBox="0 0 330 222"><g style="stroke:var(--ink);stroke-width:2"><line x1="20" y1="90" x2="110" y2="48"/><line x1="20" y1="90" x2="110" y2="132"/>
+ <line x1="130" y1="48" x2="215" y2="25"/><line x1="130" y1="48" x2="215" y2="70"/><line x1="130" y1="132" x2="215" y2="110"/><line x1="130" y1="132" x2="215" y2="155"/></g><circle cx="20" cy="90" r="7" style="fill:var(--ink)"/>
+ <text x="120" y="53" text-anchor="middle" class="t1" style="fill:var(--ok)">✓</text><text x="120" y="137" text-anchor="middle" class="t1" style="fill:var(--ko)">✗</text><text x="50" y="60" class="t3">${fx(.8,c,1)}</text><text x="50" y="128" class="t3">${fx(.2,c,1)}</text>
+ ${[25,70,110,155].map((y,i)=>`<text x="160" y="${y+(i%2?14:-2)}" class="t3">${fx(i%2?.2:.8,c,1)}</text><g class="lf" data-l="${i}"><rect x="220" y="${y-14}" width="100" height="26" rx="8"/><text x="230" y="${y+4}" class="t2">${L[i][0]} <tspan class="pv">?</tspan></text></g>`).join('')}
+ <text x="20" y="194" class="t2" id="vz_s" direction="ltr"></text><text x="20" y="216" class="t2" id="vz_s2"></text></svg>`,
+ ctl:`<button data-a="sim">🏀 ×100</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){const mk=new Set();let n=0,h=0;const up=()=>{r.querySelectorAll('.lf').forEach((g,i)=>{g.classList.toggle('mk',mk.has(i));g.querySelector('.pv').textContent=r.open?fx(L[i][1],c):'?'});
+   const s=[...mk].reduce((a,i)=>a+L[i][1],0);r.querySelector('#vz_s').textContent=mk.size?`Σ = ${[...mk].sort().map(i=>fx(L[i][1],c)).join(' + ')} = ${fx(s,c)}`:'';r.querySelector('#vz_s2').textContent=n?`🏀 ${vl('atl',c)}: ${h}/${n} = ${fx(h/n,c)}`:''};
+  r.querySelectorAll('.lf').forEach(g=>g.onclick=()=>{if(!r.open)return;const i=+g.dataset.l;mk.has(i)?mk.delete(i):mk.add(i);up()});
+  r.act={sim:()=>{for(let j=0;j<100;j++){n++;if(Math.random()<.8||Math.random()<.8)h++}up()},reset:()=>{mk.clear();n=h=0;up()}};r.onopen=up;up()}}},
+/* 10 · saco */
+c=>{const B=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]].map(([a,b],i)=>({x:50+a*26+(b%2)*10,y:105+b*22,k:i<3}));
+ return {html:`<svg viewBox="0 0 330 180"><defs><radialGradient id="vz_bg3" cx=".35" cy=".3"><stop offset="0" stop-color="#f6e1b8"/><stop offset="1" stop-color="#b98a45"/></radialGradient><radialGradient id="vz_kb" cx=".35" cy=".3"><stop offset="0" stop-color="#666"/><stop offset="1" stop-color="#111"/></radialGradient><radialGradient id="vz_wb" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbb"/></radialGradient></defs>
+ <path d="M30,80 Q20,170 85,170 Q150,170 140,80 Z" fill="url(#vz_bg3)"/><ellipse cx="85" cy="80" rx="55" ry="12" style="fill:#7a5826"/>${B.map((b,i)=>`<circle class="ball" data-b="${i}" cx="${b.x}" cy="${b.y}" r="10" fill="url(#vz_${b.k?'kb':'wb'})"/>`).join('')}
+ <g id="vz_tr" style="opacity:.25"><g style="stroke:var(--ink);stroke-width:2"><line x1="175" y1="40" x2="230" y2="40"/><line x1="245" y1="40" x2="290" y2="40"/></g><circle cx="238" cy="40" r="8" fill="url(#vz_kb)"/><circle cx="298" cy="40" r="8" fill="url(#vz_kb)"/>
+ <text x="200" y="32" class="t3">3/9</text><text x="258" y="32" class="t3">2/8</text><text x="175" y="75" class="t2" id="vz_p">3/9 × 2/8 = ?</text></g><text x="175" y="120" class="t2" id="vz_n"></text><text x="175" y="150" class="t1" id="vz_f"></text></svg>`,
+ ctl:`<button data-a="draw">✋ ${vl('draw',c)}</button><button data-a="draw50">✋ ×50</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
+ init(r){let n=0,h=0;const bs=r.querySelectorAll('.ball');const up=()=>{r.querySelector('#vz_tr').style.opacity=r.open?1:.25;r.querySelector('#vz_p').textContent=`3/9 × 2/8 = ${r.open&&n>=20?'6/72 = 1/12':'?'}`;
+   r.querySelector('#vz_n').textContent=`${vl('tries',c)}: ${n}`;r.querySelector('#vz_f').textContent=n?`${vl('both',c)}: ${h}/${n} = ${fx(h/n,c,3)}`:''};
+  const draw=k=>{let a,b;for(let j=0;j<k;j++){a=rnd(9);do b=rnd(9);while(b===a);n++;if(B[a].k&&B[b].k)h++}
+   bs.forEach(e=>e.style.translate='');requestAnimationFrame(()=>{bs[a].style.translate=`${100-B[a].x}px ${40-B[a].y}px`;bs[b].style.translate=`${126-B[b].x}px ${40-B[b].y}px`});up()};
+  r.act={draw:()=>draw(1),draw50:()=>draw(50),reset:()=>{n=h=0;bs.forEach(e=>e.style.translate='');up()}};r.onopen=up;up()}}}];
+const VZN={};
+function buildVZ(i,c){const q=Q[i],sc=VZ[i](c,q),d=document.createElement('div');d.className='viz';d.dataset.lang=c;
+ d.innerHTML=`<div class="vstage">${sc.html}</div><div class="vhint"><button class="spk vsp">🔊</button><span>${esc(VH[i][LI[c]])}</span></div><div class="vctl">${sc.ctl}</div>
+ <div class="vfoot"><button class="vbtn">🔍 ${vl('exp',c)}</button><small class="vlock">${esc(vl('lock',c))}</small></div>`;
+ const r=d;r.open=false;sc.init(r);
+ d.querySelectorAll('.vctl [data-a]').forEach(b=>b.onclick=()=>r.act&&r.act[b.dataset.a]&&r.act[b.dataset.a]());
+ d.querySelector('.vsp').onclick=e=>sayAll([d.querySelector('.vhint span')],S.lang,e.currentTarget);
+ d.querySelector('.vbtn').onclick=()=>{r.open=!r.open;d.classList.toggle('open',r.open);d.querySelector('.vbtn').textContent=r.open?'✕ '+vl('close',c):'🔍 '+vl('exp',c);r.onopen&&r.onopen(r.open)};
+ d.unlock=u=>{d.classList.toggle('locked',!u);d.querySelector('.vbtn').disabled=!u;if(!u&&r.open)d.querySelector('.vbtn').click()};
+ return d}
+function mountVZ(c){$$('#quiz .vzh').forEach(h=>{const i=+h.dataset.v;let n=VZN[i];if(!n||n.dataset.lang!==c)n=VZN[i]=buildVZ(i,c);h.replaceWith(n);n.unlock(S.ans[i]!==null&&S.ans[i]!==undefined)})}
+
 const opts=(q,c)=>Array.isArray(q.o)?q.o.map(x=>dec(x,c)):q.o[c];
 function renderQuiz(){const c=S.lang,d=dirA(c);
  $('#quiz').innerHTML=Q.map((q,i)=>{const o=opts(q,c);return `<div class="card q" id="q${i}"><div class="qh"><b>${i+1}</b><button class="spk" data-q="${i}">🔊</button></div>
- <p class="qt">${esc(q.t[c])}</p><div class="ops">${o.map((x,k)=>`<button class="op ${S.ans[i]===k?'sel':''} ${S.done?(k===q.a?'ok':S.ans[i]===k?'ko':''):''}" data-i="${i}" data-k="${k}" ${S.done?'disabled':''}><b>${'ABCD'[k]}</b> · <span>${esc(x)}</span></button>`).join('')}</div>
+ <p class="qt">${esc(q.t[c])}</p><div class="vzh" data-v="${i}"></div><div class="ops">${o.map((x,k)=>`<button class="op ${S.ans[i]===k?'sel':''} ${S.done?(k===q.a?'ok':S.ans[i]===k?'ko':''):''}" data-i="${i}" data-k="${k}" ${S.done?'disabled':''}><b>${'ABCD'[k]}</b> · <span>${esc(x)}</span></button>`).join('')}</div>
  <div class="cf"><span>${CF[c]}</span>${[25,50,75,100].map(p=>`<button data-i="${i}" data-p="${p}" class="${S.cf[i]===p?'sel':''}" ${S.done?'disabled':''}>${p} %</button>`).join('')}</div>
  ${S.done?`<div class="fb"><b>${S.ans[i]===q.a?'✓':'✗'}</b><span class="ex">${esc(dec(q.e[c],c))}</span> <button class="spk" data-e="${i}">🔊</button></div>`:''}</div>`}).join('');
+ mountVZ(c);
  $$('.op').forEach(b=>b.onclick=()=>{S.ans[+b.dataset.i]=+b.dataset.k;renderQuiz();$('#qmsg').textContent=''});
  $$('.cf button[data-p]').forEach(b=>b.onclick=()=>{S.cf[+b.dataset.i]=+b.dataset.p;renderQuiz();$('#qmsg').textContent=''});
  $$('[data-q]').forEach(b=>b.onclick=()=>{const q=$('#q'+b.dataset.q);sayAll([q.querySelector('.qt'),...q.querySelectorAll('.op span')],S.lang,b)});
