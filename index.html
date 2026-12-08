@@ -112,7 +112,8 @@ ol{padding-inline-start:1.2em;color:var(--mut)}ol b{color:var(--ink)}
 .viz .lf rect{fill:var(--paper);stroke:var(--ln)}.viz .lf.mk rect{fill:var(--c1);stroke:var(--ink)}
 .viz .ball{transition:translate .7s cubic-bezier(.2,.9,.3,1.2)}.viz .ball.up{translate:130px -60px}.viz .ball.up2{translate:150px -60px}
 .viz .vdot.pop{animation:vzp .6s ease}@keyframes vzp{50%{r:10px}}.viz .rng{width:100%;accent-color:var(--c2)}
-@media(prefers-reduced-motion:reduce){.viz *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.viz .vidle,.viz .ex1 .ico{animation:none!important}}
+.viz .lf.now rect{fill:var(--c2);stroke:var(--ink)}.viz .ex1.jmp .vrs{animation:vzj .35s ease}
 .qfb{margin:8px 0 0;font-weight:700;color:var(--mut)}.qfb.g{color:var(--ok)}.qfb.b{color:var(--ko)}
 .cf .cfs{font-size:14px;padding:7px 16px}.cf .cfs:not(:disabled):hover{background:var(--c1);border-color:var(--c1);color:#14286e}.cfb{font-weight:700;color:var(--ink)}
 </style></head><body>
@@ -572,8 +573,10 @@ c=>({html:`<div class="tilt"><svg viewBox="0 0 330 190"><g transform="translate(
 (c,q)=>({html:`<div class="exg">${['🫖','⚾','🍫','🧮'].map((e,i)=>`<div class="ex1" data-x="${i}"><div class="ico">${e}</div><div class="lb">${esc(opts(q,c)[i])}</div><div class="vrs">· · ·</div></div>`).join('')}</div>`,
  ctl:`<button data-a="rep">🔁 ${vl('rep',c)} ×5</button><button data-a="reset">↺ ${vl('reset',c)}</button>`,
  init(r){const out=[()=>'100°',()=>'⬇',()=>['🍫','🍬','🍒','🥜','🍓'][rnd(5)],()=>'4'];
-  r.demo=()=>r.act.rep();r.act={rep:()=>r.querySelectorAll('.ex1').forEach((d,i)=>{const v=Array.from({length:5},out[i]);d.querySelector('.vrs').textContent=v.join(' ');const dif=new Set(v).size>1;d.classList.toggle('hl',dif);d.querySelector('.vrs').title=dif?vl('var',c):vl('same',c)}),
-   reset:()=>r.querySelectorAll('.ex1').forEach(d=>{d.querySelector('.vrs').textContent='· · ·';d.classList.remove('hl')})}}}),
+  let tk=0;r.demo=()=>r.act.rep();r.act={rep:()=>{const my=++tk,ds=[...r.querySelectorAll('.ex1')],V=ds.map(()=>[]);ds.forEach(d=>{d.querySelector('.vrs').textContent='';d.classList.remove('hl')});
+    for(let j=0;j<5;j++)setTimeout(()=>{if(my!==tk)return;ds.forEach((d,i)=>{V[i].push(out[i]());const e=d.querySelector('.vrs');e.textContent=V[i].join(' ');d.classList.remove('jmp');void d.offsetWidth;d.classList.add('jmp');
+     if(j===4){const dif=new Set(V[i]).size>1;d.classList.toggle('hl',dif);e.title=dif?vl('var',c):vl('same',c)}})},120+j*380)},
+   reset:()=>{tk++;r.querySelectorAll('.ex1').forEach(d=>{d.querySelector('.vrs').textContent='· · ·';d.classList.remove('hl')})}}}}),
 /* 3 · acontecimentos */
 c=>({html:`<svg viewBox="0 0 330 190"><g transform="translate(100,95)">${wheelSVG('vz_w')}</g><text x="200" y="70" class="t1" id="vz_i"></text><text x="200" y="110" class="t1" id="vz_u"></text><text x="200" y="150" class="t2" id="vz_k"></text></svg>`,
  ctl:`<button data-a="A" class="tg">🏊 A · ${vl('aqua',c)}</button><button data-a="B" class="tg">⚽🏀🏐 B · ${vl('team',c)}</button>`,
@@ -643,7 +646,11 @@ c=>{const L=[['✓✓',.64],['✓✗',.16],['✗✓',.16],['✗✗',.04]];
  init(r){const mk=new Set();let n=0,h=0;const up=()=>{r.querySelectorAll('.lf').forEach((g,i)=>{g.classList.toggle('mk',mk.has(i));g.querySelector('.pv').textContent=r.open?fx(L[i][1],c):'?'});
    const s=[...mk].reduce((a,i)=>a+L[i][1],0);r.querySelector('#vz_s').textContent=mk.size?`Σ = ${[...mk].sort().map(i=>fx(L[i][1],c)).join(' + ')} = ${fx(s,c)}`:'';r.querySelector('#vz_s2').textContent=n?`🏀 ${vl('atl',c)}: ${h}/${n} = ${fx(h/n,c)}`:''};
   r.querySelectorAll('.lf').forEach(g=>g.onclick=()=>{if(!r.open)return;const i=+g.dataset.l;mk.has(i)?mk.delete(i):mk.add(i);up()});
-  r.demo=()=>{mk.clear();[0,1,2].forEach(x=>mk.add(x));up();setTimeout(()=>r.act.sim(),700)};r.act={sim:()=>{for(let j=0;j<100;j++){n++;if(Math.random()<.8||Math.random()<.8)h++}up()},reset:()=>{mk.clear();n=h=0;up()}};r.onopen=up;up()}}},
+  let tk=0;const lfs=()=>[...r.querySelectorAll('.lf')];
+  r.demo=()=>{const my=++tk;mk.clear();n=h=0;up();[0,1,2].forEach((x,j)=>setTimeout(()=>{if(my!==tk)return;mk.add(x);up()},300+j*450));setTimeout(()=>{if(my===tk)r.act.sim()},1700)};
+  r.act={sim:()=>{const my=++tk;let j=0;const st=()=>{if(my!==tk)return;let last=0;for(let q=0;q<5;q++){n++;const a=Math.random()<.8,b=Math.random()<.8;last=(a?0:2)+(b?0:1);if(a||b)h++}
+     lfs().forEach((g,i)=>g.classList.toggle('now',i===last));up();if(++j<20)setTimeout(st,70);else setTimeout(()=>lfs().forEach(g=>g.classList.remove('now')),400)};st()},
+   reset:()=>{tk++;mk.clear();n=h=0;lfs().forEach(g=>g.classList.remove('now'));up()}};r.onopen=up;up()}}},
 /* 10 · saco */
 c=>{const B=[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]].map(([a,b],i)=>({x:50+a*26+(b%2)*10,y:105+b*22,k:i<3}));
  return {html:`<svg viewBox="0 0 330 180"><defs><radialGradient id="vz_bg3" cx=".35" cy=".3"><stop offset="0" stop-color="#f6e1b8"/><stop offset="1" stop-color="#b98a45"/></radialGradient><radialGradient id="vz_kb" cx=".35" cy=".3"><stop offset="0" stop-color="#666"/><stop offset="1" stop-color="#111"/></radialGradient><radialGradient id="vz_wb" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bbb"/></radialGradient></defs>
