@@ -116,6 +116,11 @@ ol{padding-inline-start:1.2em;color:var(--mut)}ol b{color:var(--ink)}
 .viz .lf.now rect{fill:var(--c2);stroke:var(--ink)}.viz .ex1.jmp .vrs{animation:vzj .35s ease}
 .qfb{margin:8px 0 0;font-weight:700;color:var(--mut)}.qfb.g{color:var(--ok)}.qfb.b{color:var(--ko)}
 .cf .cfs{font-size:14px;padding:7px 16px}.cf .cfs:not(:disabled):hover{background:var(--c1);border-color:var(--c1);color:#14286e}.cfb{font-weight:700;color:var(--ink)}
+.h3r{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.h3r h2{margin-bottom:.3em}
+.recq{display:inline-flex;align-items:center;gap:8px;border-color:#e5484d;color:#e5484d;font-weight:800;padding:8px 16px 8px 12px;margin-top:.8em}
+.recq .rdot{width:14px;height:14px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:rq 1.8s infinite}
+.recq:hover{background:#e5484d;color:#fff}.recq:hover .rdot{background:#fff}@keyframes rq{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}}
+#recTxt{max-height:260px;white-space:pre-wrap}
 </style></head><body>
 <div id="roul" role="dialog" aria-label="Escolha a sua língua">
  <h2 id="rtit"><span lang="pt">Escolha a sua língua</span><span lang="en">Choose your language</span><span lang="es">Elija su idioma</span><span lang="fr">Choisissez votre langue</span><span lang="ar" dir="rtl">اختر لغتك</span><span lang="hi">अपनी भाषा चुनें</span></h2>
@@ -150,7 +155,7 @@ ol{padding-inline-start:1.2em;color:var(--mut)}ol b{color:var(--ink)}
 
 <!-- 3 · O meu TED Talk -->
 <section class="st" id="s3" hidden>
-<h2 data-t="b_h"></h2><p class="l" data-t="b_p"></p>
+<div class="h3r"><h2 data-t="b_h"></h2><button id="bRec3" class="recq"><span class="rdot"></span><span data-t="rec3"></span></button></div><p class="l" data-t="b_p"></p>
 <div class="card"><label for="topic"><b data-t="idea"></b></label>
  <div class="rs"><select id="topic"></select><button class="spk" id="topicSpk">🔊</button></div><div class="rd" id="topicRd"></div>
  <div class="rs"><b data-t="dur"></b><span class="tabs" id="dur"></span></div>
@@ -175,7 +180,7 @@ ol{padding-inline-start:1.2em;color:var(--mut)}ol b{color:var(--ink)}
 <div class="card"><h3 data-t="rec_h"></h3><p class="n" data-t="rec_n"></p>
  <div class="rec"><button id="rb" class="pp" data-t="rec"></button><button id="sb" disabled data-t="stopR"></button><span class="dot"></span><b id="tm">0:00</b>
  <label class="btn"><span data-t="upload"></span><input type="file" id="fi" accept="audio/*" hidden></label></div>
- <div class="n" id="rmsg"></div><div id="recs"></div></div>
+ <div class="n" id="rmsg"></div><div id="recs"></div><div id="recTxtW" hidden><b class="n" data-t="recTxt"></b><div class="rd" id="recTxt"></div></div></div>
 <div class="card"><h3 data-t="rub_h"></h3><p class="n" data-t="rub_n"></p>
  <div class="rs"><b data-t="who"></b><button id="mEu" class="on" data-t="me"></button><button id="mPr" data-t="prof"></button><button class="spk" id="rbSpk">🔊</button></div>
  <table class="rb" id="rub"></table></div>
@@ -676,6 +681,10 @@ function buildVZ(i,c){const q=Q[i],sc=VZ[i](c,q),d=document.createElement('div')
  return d}
 function mountVZ(c){$$('#quiz .vzh').forEach(h=>{const i=+h.dataset.v;let n=VZN[i];if(!n||n.dataset.lang!==c)n=VZN[i]=buildVZ(i,c);h.replaceWith(n);n.unlock(S.ans[i]!==null&&S.ans[i]!==undefined)})}
 
+Object.assign(U,{rec3:["Gravar o meu TED Talk","Record my TED Talk","Grabar mi charla TED","Enregistrer mon TED Talk","تسجيل محاضرة TED الخاصة بي","मेरी TED टॉक रिकॉर्ड करें"],
+recTxt:["O seu texto, para ler enquanto grava:","Your text, to read while you record:","Su texto, para leer mientras graba:","Votre texte, à lire pendant l'enregistrement :","نصّك، لتقرأه أثناء التسجيل:","आपका पाठ, रिकॉर्ड करते समय पढ़ने के लिए:"]});
+function recTxtUp(){const x=myText();$('#recTxtW').hidden=!x;$('#recTxt').textContent=x;$('#recTxt').dir=S.src==='ar'?'rtl':'ltr'}
+
 const opts=(q,c)=>Array.isArray(q.o)?q.o.map(x=>dec(x,c)):q.o[c];
 function renderQuiz(){const c=S.lang,d=dirA(c);
  $('#quiz').innerHTML=Q.map((q,i)=>{const o=opts(q,c);return `<div class="card q" id="q${i}"><div class="qh"><b>${i+1}</b><button class="spk" data-q="${i}">🔊</button></div>
@@ -781,9 +790,10 @@ function applyLang(){const c=S.lang;document.documentElement.lang=lg().v;$('#mai
  S1.shown='';show1();renderQuiz();renderBuilder();renderRub();renderSum();recsView();vozInfo()}
 /* ---------- navegação ---------- */
 let cur=1;
-function step(n){stopSay();cur=n;$$('.st').forEach((e,i)=>e.hidden=i+1!==n);$$('#nav button').forEach((b,i)=>b.classList.toggle('on',i+1===n));if(n===4)renderSum();scrollTo(0,0)}
+function step(n){stopSay();cur=n;$$('.st').forEach((e,i)=>e.hidden=i+1!==n);$$('#nav button').forEach((b,i)=>b.classList.toggle('on',i+1===n));if(n===4)recTxtUp();if(n===4)renderSum();scrollTo(0,0)}
 $$('[data-go]').forEach(b=>b.onclick=()=>step(+b.dataset.go));
 try{const d=JSON.parse($('#dados').textContent||'null');if(d){const{nome,...r}=d;Object.assign(S,r);S.j=0;$('#nome').value=nome||''}}catch(e){}
 try{speechSynthesis.onvoiceschanged=vozInfo}catch(e){}
+$('#bRec3').onclick=()=>{step(4);document.querySelector('#s4 .card').scrollIntoView({block:'start'});if(!$('#rb').disabled)gravar()};
 drawWheel();applyLang();step(1);
 </script></main></body></html>
