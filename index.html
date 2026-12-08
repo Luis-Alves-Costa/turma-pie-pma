@@ -475,6 +475,29 @@ function chap1(i){const w=S1.on;stopSay();S.j=Math.max(0,Math.min(SL.length-1,i)
 $('#pp').onclick=()=>S1.on?stopSay():play1();
 $('#prev').onclick=()=>chap1(S.j-1);$('#nxt').onclick=()=>chap1(S.j+1);
 /* ---------- 2 · avaliação ---------- */
+
+/* ---------- sons (Web Audio, sem ficheiros) ---------- */
+const SND=(()=>{let ac=null,on=localStorage.getItem('vzSom')!=='0';
+ const ctx=()=>{if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state==='suspended')ac.resume();return ac};
+ const tone=(f,t0,d,{type='sine',vol=.18,to=null,cut=null}={})=>{const a=ctx();if(!a||!on)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);let n=o;if(cut){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)};
+ const S={
+  tick:()=>tone(1400,0,.05,{type:'square',vol:.05,cut:2500}),
+  /* cada opção A–D tem a sua nota (marimba) */
+  opt:k=>{const f=[392,494,587,698][k]||440;tone(f,0,.28,{type:'sine',vol:.22});tone(f*4,0,.06,{type:'triangle',vol:.05})},
+  /* cada nível de confiança tem o seu som */
+  conf:p=>{if(p===100){[784,988,1319].forEach((f,i)=>tone(f,i*.05,.35,{type:'triangle',vol:.14}))}
+   else if(p===75){tone(330,0,.12,{type:'sawtooth',vol:.1,cut:1200});tone(440,.09,.2,{type:'sawtooth',vol:.1,cut:1400})}
+   else if(p===50){tone(1568,0,.18,{type:'sine',vol:.12});tone(2093,.12,.4,{type:'sine',vol:.1})}
+   else {tone(600,0,.45,{type:'sine',vol:.16,to:140});tone(300,.05,.4,{type:'triangle',vol:.06,to:90})}},
+  ok:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.12+i*.09,i===3?.55:.22,{type:'triangle',vol:.17})),
+  no:()=>{tone(220,.12,.22,{type:'sawtooth',vol:.12,cut:900});tone(165,.34,.45,{type:'sawtooth',vol:.12,cut:700})},
+  get on(){return on},set on(v){on=v;localStorage.setItem('vzSom',v?'1':'0')}};
+ document.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.classList.contains('op'))S.opt(+b.dataset.k);else if(b.classList.contains('cfs'))S.conf(+b.dataset.p);else if(b.id!=='bSom')S.tick()},true);
+ const top=document.querySelector('.top');if(top){const b=document.createElement('button');b.id='bSom';b.className='spk';b.style.marginInlineStart='auto';
+  const lbl=()=>{b.textContent=on?'🔔':'🔕';b.title=on?'Som ligado':'Som desligado'};lbl();b.onclick=()=>{S.on=!on;lbl();if(on)S.ok()};top.insertBefore(b,document.getElementById('bLang'))}
+ return S})();
 /* ---------- ilustrações interativas por pergunta ---------- */
 const VL={
 exp:["Explorar para encontrar a solução","Explore to find the solution","Explorar para encontrar la solución","Explorer pour trouver la solution","استكشف لتجد الحل","हल खोजने के लिए खोजबीन करें"],
@@ -641,7 +664,7 @@ function buildVZ(i,c){const q=Q[i],sc=VZ[i](c,q),d=document.createElement('div')
  d.querySelectorAll('.vctl [data-a]').forEach(b=>b.onclick=()=>r.act&&r.act[b.dataset.a]&&r.act[b.dataset.a]());
  d.querySelector('.vsp').onclick=e=>sayAll([d.querySelector('.vhint span')],S.lang,e.currentTarget);
  d.querySelector('.vbtn').onclick=()=>{r.open=!r.open;d.classList.toggle('open',r.open);d.querySelector('.vbtn').textContent=r.open?'✕ '+vl('close',c):'🔍 '+vl('exp',c);r.onopen&&r.onopen(r.open)};
- d.show=ok=>{if(!r.open)d.querySelector('.vbtn').click();if(ok&&r.demo)setTimeout(r.demo,350)};
+ d.show=ok=>{ok?SND.ok():SND.no();if(!r.open)d.querySelector('.vbtn').click();if(ok&&r.demo)setTimeout(r.demo,350)};
  d.unlock=u=>{d.classList.toggle('locked',!u);d.querySelector('.vbtn').disabled=!u;if(!u&&r.open)d.querySelector('.vbtn').click()};
  return d}
 function mountVZ(c){$$('#quiz .vzh').forEach(h=>{const i=+h.dataset.v;let n=VZN[i];if(!n||n.dataset.lang!==c)n=VZN[i]=buildVZ(i,c);h.replaceWith(n);n.unlock(S.ans[i]!==null&&S.ans[i]!==undefined)})}
